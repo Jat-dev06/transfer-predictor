@@ -64,6 +64,9 @@ latest = df.sort_values("season").drop_duplicates("player_id", keep="last")
 _pt_path = Path("data/player_transfers.csv")
 player_transfers = pd.read_csv(_pt_path, dtype={"player_id": "int32"}, parse_dates=["date"]) if _pt_path.exists() else pd.DataFrame()
 
+_csa_path = Path("data/coach_stints_all.csv")
+coach_stints = pd.read_csv(_csa_path, dtype={"manager": str}) if _csa_path.exists() else pd.DataFrame()
+
 _cr_path = Path("data/coach_radar_current.csv")
 coach_radar = pd.read_csv(_cr_path, dtype={"manager": str}) if _cr_path.exists() else pd.DataFrame()
 coach_metrics = json.loads(Path("data/coach_metrics.json").read_text(encoding="utf-8")) if Path("data/coach_metrics.json").exists() else {}
@@ -192,13 +195,29 @@ _names_map = dict(zip(df["player_id"].astype(int), df["name"]))
 
 @app.route("/coaches")
 def coaches_page():
-    rows = coach_radar.head(15)
+    rows = coach_radar.copy()
     return render_template("coaches.html", metrics=metrics, coach_metrics=coach_metrics,
-                           coaches=rows.to_dict("records"), n_managers=int(len(coach_radar)))
+                           coaches=rows.to_dict("records"), n_managers=int(len(coach_radar)),
+                           leagues=sorted(coach_radar["league"].unique().tolist()))
+
+@app.route("/coach/<name>")
+def coach_page(name):
+    if coach_stints.empty:
+        abort(404)
+    st = coach_stints[coach_stints["manager"].str.lower() == name.strip().lower()]
+    if st.empty:
+        abort(404)
+    st = st.sort_values("stint_end")
+    cur = coach_radar[coach_radar["manager"].str.lower() == name.strip().lower()]
+    current = cur.iloc[0].to_dict() if not cur.empty else None
+    return render_template("coach.html", name=st.iloc[-1]["manager"],
+                           current=current, history=st.to_dict("records"),
+                           coach_metrics=coach_metrics)
 
 @app.route("/api/coach-radar")
 def api_coach_radar():
-    n = min(int(request.args.get("n", 15)), len(coach_radar))
+    n_arg = request.args.get("n", "15")
+    n = len(coach_radar) if n_arg == "all" else min(int(n_arg), len(coach_radar))
     rows = coach_radar.head(n)
     return jsonify([{"manager": r["manager"], "club": r["club"], "league": r["league"],
                      "games": int(r["games"]), "ppg": float(r["ppg"]),

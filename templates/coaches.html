@@ -3,25 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coach Radar — departure risk | Transfer Predictor</title>
+<title>Coach Radar — all managers | Transfer Predictor</title>
 <meta property="og:title" content="Coach Radar — which managers are on the hot seat?">
-<meta property="og:description" content="Managerial departure risk from real match data: PPG, form, tenure.">
+<meta property="og:description" content="Departure risk and career records for every scored manager.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <link rel="stylesheet" href="/static/style.css">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-.co-note{font-size:.82rem;color:var(--muted);margin-bottom:16px;max-width:75ch}
-.co-table td:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums}
-.co-table td:nth-child(2) b{display:block}
-.co-table .sub{font-size:.74rem;color:var(--muted)}
+.co-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.co-controls input,.co-controls select{background:var(--panel2);border:1px solid var(--border);
+  color:var(--text);border-radius:8px;padding:8px 12px;font:inherit;font-size:.85rem}
+.co-controls input{flex:1;min-width:200px}
+.co-table td{vertical-align:top}
+.co-table td:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+.co-table .sub{display:block;font-size:.74rem;color:var(--muted);margin-top:2px}
+.co-table a.mname{color:var(--text);text-decoration:none;font-weight:700;
+  border-bottom:1px dotted transparent}
+.co-table a.mname:hover{color:var(--accent)}
 .riskcell{display:flex;align-items:center;gap:8px;justify-content:flex-end}
-.riskbar{width:70px;height:8px;border-radius:4px;background:var(--bar-track);overflow:hidden}
+.riskbar{width:64px;height:8px;border-radius:4px;background:var(--bar-track);overflow:hidden;flex-shrink:0}
 .riskbar i{display:block;height:100%;border-radius:4px;
   background:linear-gradient(90deg,var(--amber),var(--red))}
-.riskcell b{font-weight:800}
+.riskcell b{font-weight:800;min-width:38px}
+.co-count{font-size:.78rem;color:var(--muted);margin-bottom:8px}
 .disclaimer{background:var(--panel2);border-left:3px solid var(--amber);border-radius:8px;
   padding:12px 16px;font-size:.85rem;margin-top:18px}
+@media(max-width:640px){.co-table .hidesm{display:none}}
 </style>
 </head>
 <body>
@@ -56,8 +63,8 @@
   <div class="intro">
     <div class="kicker">The hot seat</div>
     <h2>Coach Radar</h2>
-    <p class="lede">Which managers are most likely to depart mid-season? Built from every
-    touchline record since 2012 — tenure, points per game, recent form, goal difference.</p>
+    <p class="lede">Every manager the model currently scores — {{ n_managers }} in charge
+    right now. Click any name for their full career record.</p>
   </div>
 
   <div class="metrics">
@@ -67,26 +74,34 @@
   </div>
 
   <div class="card">
-    <h3 class="sec">Highest departure risk — current jobs</h3>
-    <table class="cmp-stats co-table">
-      <thead><tr><th>Manager</th><th>Club</th><th>Games</th><th>PPG</th><th>Last 10</th><th>GD/game</th><th>Risk</th></tr></thead>
+    <h3 class="sec">All current managers — sorted by departure risk</h3>
+    <div class="co-controls">
+      <input id="coSearch" type="text" placeholder="Search manager, club or league…">
+      <select id="coLeague">
+        <option value="">All leagues</option>
+        {% for lg in leagues %}<option value="{{ lg }}">{{ lg }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="co-count" id="coCount"></div>
+    <table class="cmp-stats co-table" id="coTable">
+      <thead><tr><th>Manager</th><th>Club</th><th>Games</th><th class="hidesm">PPG</th><th class="hidesm">Last 10</th><th class="hidesm">GD/game</th><th>Risk</th></tr></thead>
       <tbody>
         {% for c in coaches %}
-        <tr>
-          <td><b>{{ c.manager }}</b><span class="sub">since {{ c.in_charge_since }}</span></td>
+        <tr data-search="{{ c.manager|lower }} {{ c.club|lower }} {{ c.league|lower }}" data-league="{{ c.league }}">
+          <td><a class="mname" href="/coach/{{ c.manager|urlencode }}">{{ c.manager }}</a><span class="sub">since {{ c.in_charge_since }}</span></td>
           <td><b>{{ c.club }}</b><span class="sub">{{ c.league }}</span></td>
-          <td>{{ c.games }}</td><td>{{ "%.2f"|format(c.ppg) }}</td><td>{{ "%.2f"|format(c.ppg_last10) }}</td><td>{{ "%+.2f"|format(c.gd_per_game) }}</td>
+          <td>{{ c.games }}</td><td class="hidesm">{{ "%.2f"|format(c.ppg) }}</td><td class="hidesm">{{ "%.2f"|format(c.ppg_last10) }}</td><td class="hidesm">{{ "%+.2f"|format(c.gd_per_game) }}</td>
           <td><span class="riskcell"><span class="riskbar"><i style="width:{{ c.p_depart }}%"></i></span><b>{{ c.p_depart }}%</b></span></td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
     <div class="disclaimer">
-      <b>Read this honestly:</b> this is a separate experimental model — managers don't have
-      player stats, so it reasons purely from results and tenure (points per game, last-10 form,
-      goal difference, games in charge). A high score means the profile resembles managers who
-      historically departed mid-season — poor recent form is the dominant driver. It cannot see
-      boardroom politics, dressing-room dynamics or contract clauses.
+      <b>Read this honestly:</b> a separate experimental model — managers don't have player
+      stats, so it reasons purely from results and tenure (points per game, last-10 form,
+      goal difference, games in charge). A high score means the profile resembles managers
+      who historically departed mid-season. It cannot see boardroom politics, dressing-room
+      dynamics or contract clauses.
     </div>
   </div>
 </div>
@@ -110,7 +125,6 @@
 </footer>
 
 <script src="/static/countdown.js"></script>
-<script src="/static/animate.js"></script>
 <script>
 const ICONS = {
   sun: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
@@ -126,6 +140,22 @@ themeBtn.onclick = () => {
   localStorage.setItem('theme', next);
   themeBtn.innerHTML = ICONS[next === 'light' ? 'moon' : 'sun'];
 };
+
+const coSearch = document.getElementById('coSearch'), coLeague = document.getElementById('coLeague'),
+      coRows = Array.from(document.querySelectorAll('#coTable tbody tr')),
+      coCount = document.getElementById('coCount');
+function coFilter(){
+  const q = coSearch.value.trim().toLowerCase(), lg = coLeague.value;
+  let shown = 0;
+  for (const r of coRows){
+    const ok = (!q || r.dataset.search.includes(q)) && (!lg || r.dataset.league === lg);
+    r.style.display = ok ? '' : 'none'; if (ok) shown++;
+  }
+  coCount.textContent = shown + ' of ' + coRows.length + ' managers shown';
+}
+coSearch.addEventListener('input', coFilter);
+coLeague.addEventListener('change', coFilter);
+coFilter();
 </script>
 </body>
 </html>

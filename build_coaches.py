@@ -85,6 +85,15 @@ clf_full = HistGradientBoostingClassifier(max_iter=250, learning_rate=0.07,
 Path("model").mkdir(exist_ok=True)
 joblib.dump({"model": clf_full, "features": FEAT}, "model/coach_radar.joblib")
 
+# full stint history for coach profiles
+hist = ends.copy()
+hist["stint_outcome"] = np.where(hist["ongoing"], "ongoing",
+                          np.where(hist["departed"] == 1, "departed mid-season", "season-end exit"))
+hist[["manager", "club_name", "league", "season", "games", "ppg", "ppg_last10",
+      "gd_per_game", "date", "stint_outcome"]].rename(
+      columns={"club_name": "club", "date": "stint_end"}).to_csv(
+      "data/coach_stints_all.csv", index=False)
+
 # live radar: current jobs (ongoing stints), one per manager (their most recent)
 current = ends[ends["ongoing"] & (ends["date"] >= "2025-07-01") & (ends["games"] >= 8)]     .sort_values("date").drop_duplicates("manager", keep="last").copy()
 current["p_depart"] = (clf_full.predict_proba(current[FEAT])[:, 1] * 100).round(0).astype(int)

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ name }} — coach profile | Transfer Predictor</title>
+<meta property="og:title" content="{{ name }} — coach record & departure risk">
+<meta property="og:description" content="Career stints, points per game and model departure risk.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+.cprof{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.cprof h2{margin:0}
+.pbadge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:var(--panel2);border:1px solid var(--border);font-weight:800;font-size:.95rem}
+.cprof-meta{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.cstat{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.cstat .v{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+.cstat .l{font-size:.74rem;color:var(--muted);margin-top:3px}
+.chist td{font-variant-numeric:tabular-nums}
+.chist td:nth-child(n+3){text-align:right}
+.chist .out{font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 9px;display:inline-block}
+.out-live{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.out-left{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.out-end{background:color-mix(in srgb,var(--muted) 14%,transparent);color:var(--muted)}
+#ppgChart{max-height:220px;margin-top:14px}
+.cback{font-size:.85rem;margin-bottom:14px}
+.cback a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <span class="tb-note">Experimental model — manager departure risk from real match data</span>
+    <span class="window-pill" id="windowCount"></span>
+  </div>
+</div>
+
+<header class="sitehead">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="">
+    <div class="brandname">Football<span>Transfer Predictor</span></div></a>
+    <button class="theme-btn" id="themeBtn" title="Toggle light / dark mode" style="margin-left:auto"></button>
+  </div>
+</header>
+
+<nav class="mainnav">
+  <div class="wrap">
+    <a href="/">Prediction</a>
+    <a href="/backtest">Backtest</a>
+    <a href="/compare">Compare</a>
+    <a href="/scout">Club Scout</a>
+    <a href="/coaches">Coach Radar</a>
+  </div>
+</nav>
+
+<div class="crumbs"><div class="wrap"><a href="/">Home</a> <span class="sep">›</span> <a href="/coaches">Coach Radar</a> <span class="sep">›</span> <b>{{ name }}</b></div></div>
+
+<div class="single">
+  <div class="cback"><a href="/coaches">← Back to all managers</a></div>
+  <div class="cprof">
+    <h2>{{ name }}</h2>
+    {% if current %}<span class="pbadge" style="color:var(--red)">Departure risk {{ current.p_depart }}%</span>{% endif %}
+  </div>
+  <div class="cprof-meta">
+    {% if current %}Currently at <b>{{ current.club }}</b> ({{ current.league }}) — in charge since {{ current.in_charge_since }}.{% else %}Not currently scored in the live radar (stint ended).{% endif %}
+  </div>
+
+  {% if current %}
+  <div class="cgrid">
+    <div class="cstat"><div class="v">{{ current.games }}</div><div class="l">games in charge</div></div>
+    <div class="cstat"><div class="v">{{ "%.2f"|format(current.ppg) }}</div><div class="l">points / game</div></div>
+    <div class="cstat"><div class="v">{{ "%.2f"|format(current.ppg_last10) }}</div><div class="l">last-10 form</div></div>
+    <div class="cstat"><div class="v">{{ "%+.2f"|format(current.gd_per_game) }}</div><div class="l">goal diff / game</div></div>
+    <div class="cstat"><div class="v">{{ current.p_depart }}%</div><div class="l">model departure risk</div></div>
+  </div>
+  {% endif %}
+
+  <div class="card">
+    <h3 class="sec">Career record — every club stint</h3>
+    <table class="cmp-stats chist">
+      <thead><tr><th>Club</th><th>League</th><th>Season</th><th>Games</th><th>PPG</th><th>GD/g</th><th>Outcome</th></tr></thead>
+      <tbody>
+        {% for h in history|reverse %}
+        <tr>
+          <td><b>{{ h.club }}</b></td>
+          <td>{{ h.league }}</td>
+          <td>{{ h.season }}</td>
+          <td>{{ h.games }}</td>
+          <td>{{ "%.2f"|format(h.ppg) }}</td>
+          <td>{{ "%+.2f"|format(h.gd_per_game) }}</td>
+          <td><span class="out {% if h.stint_outcome == 'ongoing' %}out-live{% elif h.stint_outcome == 'departed mid-season' %}out-left{% else %}out-end{% endif %}">{{ h.stint_outcome }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <canvas id="ppgChart"></canvas>
+  </div>
+
+  <div class="disclaimer card" style="margin-top:18px">
+    <b>How to read this:</b> the departure-risk number comes from a separate experimental model
+    (CV ROC-AUC {{ coach_metrics.auc }}) trained on {{ "{:,}".format(coach_metrics.n) }} managerial
+    stints since 2012. It reasons only from results and tenure — recent form is the dominant
+    driver — and cannot see boardroom politics or contract clauses.
+  </div>
+</div>
+
+<footer>
+  <div class="fcol">
+    <div class="fbrand">FOOTBALL<span>TRANSFER PREDICTOR</span></div>
+    <p>Machine-learning transfer odds built on real player-seasons of Transfermarkt data.</p>
+  </div>
+  <div class="fcol">
+    <h5>Explore</h5>
+    <a href="/">Prediction</a><a href="/backtest">Backtest</a><a href="/compare">Compare</a>
+    <a href="/scout">Club Scout</a><a href="/coaches">Coach Radar</a>
+  </div>
+  <div class="fcol">
+    <h5>Data &amp; models</h5>
+    <a href="https://github.com/izzathim2006-dotcom/transfer-predictor">GitHub repository</a>
+    <span>Transfermarkt player-scores dataset</span>
+    <span>Run locally: <code>python app.py</code></span>
+  </div>
+</footer>
+
+<script src="/static/countdown.js"></script>
+<script>
+const ICONS = {
+  sun: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+  moon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+};
+const themeBtn = document.getElementById('themeBtn');
+document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+  (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+themeBtn.innerHTML = ICONS[document.documentElement.dataset.theme === 'light' ? 'moon' : 'sun'];
+themeBtn.onclick = () => {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('theme', next);
+  themeBtn.innerHTML = ICONS[next === 'light' ? 'moon' : 'sun'];
+};
+
+const hRows = {{ history | tojson }};
+const cs = getComputedStyle(document.documentElement);
+const ctx = document.getElementById('ppgChart');
+if (ctx && hRows.length) {
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: hRows.map(h => h.club + ' ' + String(h.season).replace('202', "'2").replace('200', "'0")),
+      datasets: [{
+        label: 'Points per game',
+        data: hRows.map(h => +(h.ppg.toFixed ? h.ppg.toFixed(2) : h.ppg)),
+        backgroundColor: hRows.map(h => h.stint_outcome === 'ongoing'
+          ? cs.getPropertyValue('--accent') : cs.getPropertyValue('--bar-track')),
+        borderRadius: 5
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, max: 3, grid: { color: cs.getPropertyValue('--border') },
+             ticks: { color: cs.getPropertyValue('--muted-foreground') } },
+        x: { grid: { display: false }, ticks: { color: cs.getPropertyValue('--muted-foreground'), font: { size: 10 } } }
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
