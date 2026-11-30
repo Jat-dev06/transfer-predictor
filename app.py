@@ -64,6 +64,10 @@ latest = df.sort_values("season").drop_duplicates("player_id", keep="last")
 _pt_path = Path("data/player_transfers.csv")
 player_transfers = pd.read_csv(_pt_path, dtype={"player_id": "int32"}, parse_dates=["date"]) if _pt_path.exists() else pd.DataFrame()
 
+_cr_path = Path("data/coach_radar_current.csv")
+coach_radar = pd.read_csv(_cr_path, dtype={"manager": str}) if _cr_path.exists() else pd.DataFrame()
+coach_metrics = json.loads(Path("data/coach_metrics.json").read_text(encoding="utf-8")) if Path("data/coach_metrics.json").exists() else {}
+
 _lt_path = Path("data/latest_transfers.csv")
 latest_transfers = pd.read_csv(_lt_path, dtype={"player_id": "int32"}) if _lt_path.exists() else pd.DataFrame()
 
@@ -185,6 +189,22 @@ _df_key = {(int(r["player_id"]), int(r["season"])): i for i, r in df.iterrows()}
 _club_counts = (player_transfers.groupby("to_club").size().sort_values(ascending=False)
                 if not player_transfers.empty else pd.Series(dtype=int))
 _names_map = dict(zip(df["player_id"].astype(int), df["name"]))
+
+@app.route("/coaches")
+def coaches_page():
+    rows = coach_radar.head(15)
+    return render_template("coaches.html", metrics=metrics, coach_metrics=coach_metrics,
+                           coaches=rows.to_dict("records"), n_managers=int(len(coach_radar)))
+
+@app.route("/api/coach-radar")
+def api_coach_radar():
+    n = min(int(request.args.get("n", 15)), len(coach_radar))
+    rows = coach_radar.head(n)
+    return jsonify([{"manager": r["manager"], "club": r["club"], "league": r["league"],
+                     "games": int(r["games"]), "ppg": float(r["ppg"]),
+                     "ppg_last10": float(r["ppg_last10"]), "gd": float(r["gd_per_game"]),
+                     "since": r["in_charge_since"], "risk": int(r["p_depart"])}
+                    for _, r in rows.iterrows()])
 
 @app.route("/scout")
 def scout_page():

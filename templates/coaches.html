@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coach Radar — departure risk | Transfer Predictor</title>
+<meta property="og:title" content="Coach Radar — which managers are on the hot seat?">
+<meta property="og:description" content="Managerial departure risk from real match data: PPG, form, tenure.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+.co-note{font-size:.82rem;color:var(--muted);margin-bottom:16px;max-width:75ch}
+.co-table td:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums}
+.co-table td:nth-child(2) b{display:block}
+.co-table .sub{font-size:.74rem;color:var(--muted)}
+.riskcell{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.riskbar{width:70px;height:8px;border-radius:4px;background:var(--bar-track);overflow:hidden}
+.riskbar i{display:block;height:100%;border-radius:4px;
+  background:linear-gradient(90deg,var(--amber),var(--red))}
+.riskcell b{font-weight:800}
+.disclaimer{background:var(--panel2);border-left:3px solid var(--amber);border-radius:8px;
+  padding:12px 16px;font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <span class="tb-note">Experimental model — manager departure risk from real match data</span>
+    <span class="window-pill" id="windowCount"></span>
+  </div>
+</div>
+
+<header class="sitehead">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="">
+    <div class="brandname">Football<span>Transfer Predictor</span></div></a>
+    <button class="theme-btn" id="themeBtn" title="Toggle light / dark mode" style="margin-left:auto"></button>
+  </div>
+</header>
+
+<nav class="mainnav">
+  <div class="wrap">
+    <a href="/">Prediction</a>
+    <a href="/backtest">Backtest</a>
+    <a href="/compare">Compare</a>
+    <a href="/scout">Club Scout</a>
+    <a href="/coaches" style="color:#fff;background:rgba(255,255,255,.08)">Coach Radar</a>
+  </div>
+</nav>
+
+<div class="crumbs"><div class="wrap">Home <span class="sep">›</span> <b>Coach Radar</b></div></div>
+
+<div class="single">
+  <div class="intro">
+    <div class="kicker">The hot seat</div>
+    <h2>Coach Radar</h2>
+    <p class="lede">Which managers are most likely to depart mid-season? Built from every
+    touchline record since 2012 — tenure, points per game, recent form, goal difference.</p>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="v">{{ coach_metrics.auc }}</div><div class="l">Model ROC-AUC (CV)</div></div>
+    <div class="metric"><div class="v">{{ "{:,}".format(coach_metrics.n) }}</div><div class="l">Managerial stints trained on</div></div>
+    <div class="metric"><div class="v">{{ n_managers }}</div><div class="l">Managers currently scored</div></div>
+  </div>
+
+  <div class="card">
+    <h3 class="sec">Highest departure risk — current jobs</h3>
+    <table class="cmp-stats co-table">
+      <thead><tr><th>Manager</th><th>Club</th><th>Games</th><th>PPG</th><th>Last 10</th><th>GD/game</th><th>Risk</th></tr></thead>
+      <tbody>
+        {% for c in coaches %}
+        <tr>
+          <td><b>{{ c.manager }}</b><span class="sub">since {{ c.in_charge_since }}</span></td>
+          <td><b>{{ c.club }}</b><span class="sub">{{ c.league }}</span></td>
+          <td>{{ c.games }}</td><td>{{ "%.2f"|format(c.ppg) }}</td><td>{{ "%.2f"|format(c.ppg_last10) }}</td><td>{{ "%+.2f"|format(c.gd_per_game) }}</td>
+          <td><span class="riskcell"><span class="riskbar"><i style="width:{{ c.p_depart }}%"></i></span><b>{{ c.p_depart }}%</b></span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="disclaimer">
+      <b>Read this honestly:</b> this is a separate experimental model — managers don't have
+      player stats, so it reasons purely from results and tenure (points per game, last-10 form,
+      goal difference, games in charge). A high score means the profile resembles managers who
+      historically departed mid-season — poor recent form is the dominant driver. It cannot see
+      boardroom politics, dressing-room dynamics or contract clauses.
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="fcol">
+    <div class="fbrand">FOOTBALL<span>TRANSFER PREDICTOR</span></div>
+    <p>Machine-learning transfer odds built on real player-seasons of Transfermarkt data.</p>
+  </div>
+  <div class="fcol">
+    <h5>Explore</h5>
+    <a href="/">Prediction</a><a href="/backtest">Backtest</a><a href="/compare">Compare</a>
+    <a href="/scout">Club Scout</a><a href="/coaches">Coach Radar</a>
+  </div>
+  <div class="fcol">
+    <h5>Data &amp; models</h5>
+    <a href="https://github.com/izzathim2006-dotcom/transfer-predictor">GitHub repository</a>
+    <span>Transfermarkt player-scores dataset</span>
+    <span>Run locally: <code>python app.py</code></span>
+  </div>
+</footer>
+
+<script src="/static/countdown.js"></script>
+<script src="/static/animate.js"></script>
+<script>
+const ICONS = {
+  sun: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+  moon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+};
+const themeBtn = document.getElementById('themeBtn');
+document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+  (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+themeBtn.innerHTML = ICONS[document.documentElement.dataset.theme === 'light' ? 'moon' : 'sun'];
+themeBtn.onclick = () => {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('theme', next);
+  themeBtn.innerHTML = ICONS[next === 'light' ? 'moon' : 'sun'];
+};
+</script>
+</body>
+</html>

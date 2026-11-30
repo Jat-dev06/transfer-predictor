@@ -1,0 +1,497 @@
+manager,club,league,season,games,ppg,ppg_last10,gd_per_game,in_charge_since,p_depart
+Oleksandr Antonenko,Obolon Kyiv,Other,2025,10,0.7,0.7,-0.9,2026-05-24,98
+Andreas Holmberg,Örgryte IS,Other,2025,10,0.6,0.6,-1.5,2026-05-29,98
+Azar Karadas,Idrettsklubben Start,Other,2025,12,0.58,0.6,-1.25,2026-05-29,97
+Toru Irie,Albirex Niigata,Other,2024,8,0.5,0.5,-1.0,2025-12-06,96
+Giacomo Modica,Hamrun Spartans,Other,2025,14,0.71,0.7,-1.0,2025-12-18,96
+Gerard Zaragoza,Panserraikos Serres,Other,2025,16,0.75,1.2,-1.31,2026-03-22,95
+Paolo Sammarco,Hellas Verona,Serie A,2025,15,0.47,0.3,-0.87,2026-05-24,94
+Tomislav Stipic,HNK Vukovar 1991,Other,2025,10,0.8,0.8,-1.6,2026-05-22,94
+Raphael Wicky,Sporting Kansas City,Other,2025,14,0.79,0.7,-1.57,2026-05-24,94
+Yannick Ferrera,FCV Dender EH,Other,2025,10,0.8,0.8,-0.8,2026-05-09,93
+Dariusz Banasik,Morski Związkowy Klub Sportowy Arka Gdynia Spółka Akcyjna,Other,2025,8,0.75,0.75,-1.0,2026-05-23,93
+Nestor El Maestro,Al-Najma Sport Club,Other,2025,14,0.79,0.8,-1.5,2026-05-20,93
+Arne Sandst,IFK Värnamo,Other,2024,22,0.68,0.4,-1.09,2025-11-09,93
+Dag-Eilev Fagermo,Strømsgodset IF,Other,2024,21,0.67,0.7,-1.48,2025-11-30,92
+Daniel Thioune,SV Werder Bremen,Bundesliga,2025,14,0.93,1.0,-0.5,2026-05-16,92
+Gary van Egmond,Western Sydney Wanderers,Other,2025,13,0.69,0.5,-0.77,2026-04-25,92
+Walter Zunino,Club Atlético Platense,Other,2025,16,1.0,0.5,-0.31,2026-05-03,92
+Brendan Rodgers,Al-Qadsiah Saudi Football Club,Other,2025,25,2.4,2.3,1.68,2026-05-21,91
+Ernest Faber,Heracles Almelo,Eredivisie,2025,22,0.41,0.2,-1.55,2026-05-17,91
+Bozidar Bandovic,FK Radnicki 1923 Kragujevac,Other,2025,10,0.9,0.9,-0.2,2026-04-09,91
+Bradley Carnell,Philadelphia Union,Other,2025,15,0.47,0.7,-0.8,2026-05-25,91
+Carlos Silva,Unión Magdalena,Other,2025,16,1.06,1.0,-0.38,2025-11-14,90
+Erling Moe,Kayserispor,Turkey,2025,11,1.0,1.0,-0.91,2026-05-17,90
+Gabriel Milito,Deportivo Guadalajara,Other,2025,17,2.12,1.8,0.94,2026-04-26,90
+Oscar Hiljemark,Pisa Sporting Club,Serie A,2025,15,0.27,0.3,-1.6,2026-05-23,89
+Stefan Billborn,Idrottsföreningen Kamraterna Göteborg,Other,2025,10,1.0,1.0,-0.9,2026-05-31,89
+Toni Korkeakunnas,FK Haugesund,Other,2024,21,0.38,0.3,-1.86,2025-11-30,89
+Cesar Lucena,Sport Club do Recife,Other,2024,9,0.0,0.0,-2.56,2025-12-07,89
+Sami Ugurlu,Antalyaspor,Turkey,2025,17,1.0,0.8,-0.41,2026-05-17,89
+Alvaro Arbeloa,Real Madrid,La Liga,2025,28,2.0,1.7,0.86,2026-05-23,89
+Michael Bradley,Red Bull New York,Other,2025,15,1.47,1.5,-0.47,2026-05-24,88
+Omar Tapia,Santos Laguna,Other,2025,11,1.0,1.1,-0.45,2026-04-27,88
+Dorinel Munteanu,FC Hermannstadt,Other,2025,11,1.0,1.1,-0.45,2026-03-08,88
+Ildar Akhmetzyanov,FC Orenburg,Russia,2025,23,0.96,1.1,-0.87,2026-05-17,87
+Rafael Urazbakhtin,Kairat Almaty,Other,2025,16,1.0,0.5,-0.62,2026-01-28,87
+Seung-jin Joo,Gimcheon Sangmu Football Club,Other,2025,15,0.93,0.9,-0.4,2026-05-17,87
+Benoit Tavenot,FC Metz,Ligue 1,2025,16,0.31,0.4,-1.44,2026-05-17,87
+Ondrej Smetana,FC Baník Ostrava a.s.,Other,2025,8,0.5,0.5,-1.0,2026-04-25,87
+Claude Puel,OGC Nice,Ligue 1,2025,20,0.9,0.8,-0.6,2026-05-17,87
+Alberto Gamero,Deportivo Cali,Other,2025,20,1.05,1.0,-0.3,2025-11-14,86
+Mikey Varas,San Diego Football Club,Other,2025,15,1.13,0.6,0.2,2026-05-24,86
+Rik De Mil,KAA Gent,Other,2025,23,1.22,0.6,-0.17,2026-05-24,86
+Martin Varini,Club Necaxa,Other,2025,17,1.06,0.9,-0.35,2026-04-27,86
+Steve Cooper,Bröndby IF,Other,2025,17,1.47,0.9,0.53,2026-03-01,86
+Sebastian Leto,Athlitiki Enosi Kifisias,Other,2025,18,1.0,0.8,-0.44,2026-03-22,86
+Fathi Al-Jabal,Al-Okhdood Club,Other,2025,8,0.88,0.88,-1.0,2026-05-21,86
+Tata Martino,Atlanta United Football Club,Other,2025,14,0.79,0.8,-0.64,2026-05-24,85
+Joao Henriques,Avs Futebol,Primeira Liga,2025,20,0.9,1.2,-0.6,2026-05-16,85
+Gi-dong Kim,Football Club Seoul,Other,2025,15,2.13,1.9,1.0,2026-05-16,85
+Jose Mourinho,SL Benfica,Primeira Liga,2025,41,2.0,2.2,1.02,2026-05-16,85
+Johannes Hoff Thorup,Rapid Vienna,Other,2025,15,1.27,1.1,-0.33,2026-05-17,85
+Arda Turan,FC Shakhtar Donetsk,Other,2025,17,2.06,2.1,0.94,2026-05-21,85
+Roman Skuhravy,1.FC Slovacko,Other,2025,15,1.0,0.8,-0.27,2026-04-25,84
+Ianis Zicu,FCV Farul Constanta,Other,2025,13,0.85,1.0,-0.15,2026-03-06,84
+Lucas Pusineri,Club Atlético Central Córdoba,Other,2025,16,1.0,1.1,-0.62,2026-05-02,84
+Guido Pizarro,Tigres UANL,Other,2025,17,1.47,1.5,0.59,2026-04-26,84
+Frank Dario Kudelka,Club Atlético Newell’s Old Boys,Other,2025,9,1.44,1.44,-0.33,2026-05-04,84
+Diego Dabove,Club Atlético Tigre,Other,2025,16,1.25,0.6,0.19,2026-05-03,83
+Andre Jardine,CF América,Other,2025,17,1.47,1.4,0.18,2026-04-26,83
+Sergiy Nagornyak,Epicentr Kamyanets-Podilskyi,Other,2025,10,1.2,1.2,0.0,2026-05-23,83
+Pascal Jansen,New York City Football Club,Other,2025,15,1.27,0.9,0.27,2026-05-24,83
+Vladimir Weiss,Slovan Bratislava,Other,2025,12,0.92,0.7,-0.25,2025-12-18,83
+Thiago Carpini,Esporte Clube Juventude,Other,2024,22,1.09,1.2,-0.45,2025-12-07,82
+Mauro Lustrinelli,FC Thun,Other,2025,38,1.97,1.0,0.74,2026-05-17,82
+Robin Fraser,Toronto FC,Other,2025,14,1.0,1.0,-0.5,2026-05-24,82
+Simone Inzaghi,Al-Hilal Saudi Football Club,Other,2025,39,2.36,2.6,1.54,2026-05-21,82
+Kjetil Rekdal,Aalesunds Fotballklubb,Other,2025,11,1.0,1.1,-0.45,2026-05-29,82
+Andres Orozco,Envigado FC,Other,2025,20,1.0,0.9,-0.2,2025-11-14,82
+Pedro Caixinha,FC Juárez,Other,2025,17,1.12,1.2,-0.35,2026-04-26,82
+Amund Skiri,Kristiansund Ballklubb,Other,2025,11,1.0,0.8,-0.64,2026-05-29,81
+B.J. Callaghan,Nashville SC,Other,2025,14,2.36,2.3,1.43,2026-05-24,81
+Michael Kollner,FC Blau-Weiss Linz,Other,2025,15,1.2,1.4,0.13,2026-05-16,81
+Neil McCann,Kilmarnock FC,Scotland,2025,13,1.15,1.4,-0.77,2026-04-11,81
+Toni Koskela,Kalmar Fotbollförening,Other,2025,10,1.0,1.0,-0.4,2026-05-30,81
+Atila Gerin,Eyüpspor,Turkey,2025,17,1.18,1.1,-0.06,2026-05-17,81
+Juan Jose Bezares,Lincoln Red Imps FC,Other,2025,14,1.21,1.1,-1.29,2025-12-18,81
+Gustavo Costas,Racing Club Asociación Civil de Avellaneda,Other,2025,16,1.31,1.4,0.12,2026-05-03,80
+Andreas Engelmark,IK Sirius,Other,2025,10,2.8,2.8,1.7,2026-05-30,80
+Marvin Bartley,Livingston FC,Scotland,2025,9,0.56,0.56,-0.56,2026-04-11,80
+Sotiris Sylaidopoulos,Rio Ave FC,Primeira Liga,2025,19,1.0,1.5,-0.89,2026-05-16,80
+Pedro Troglio,Club Atlético Banfield,Other,2025,16,1.12,1.1,-0.12,2026-05-02,80
+Eun-joong Kim,Suwon FC,Other,2024,23,1.17,1.0,-0.13,2025-11-30,80
+Jeremy Taravel,RSC Anderlecht,Other,2025,16,1.19,1.1,-0.19,2026-05-24,80
+Bruce Arena,San Jose Earthquakes,Other,2025,15,2.13,2.0,1.27,2026-05-24,80
+Joey O'Brien,Shelbourne FC,Other,2025,14,1.07,1.1,-0.5,2025-12-18,79
+Fabio Carille,Damac Football Club,Other,2025,14,1.21,1.3,-0.14,2026-05-21,79
+Martin Perelman,Orlando City Soccer Club,Other,2025,12,1.17,1.1,-1.08,2026-05-24,79
+Viktors Morozs,FC RFS,Other,2025,8,0.88,0.88,-0.62,2025-08-28,79
+Jeong-kyu Lee,Gwangju Football Club,Other,2025,15,0.47,0.1,-2.0,2026-05-16,79
+Daniel Pancu,CFR Cluj,Other,2025,15,2.67,3.0,1.13,2026-03-09,79
+Andreas Tegstrom,Sandefjord Fotball,Other,2025,11,1.27,1.4,-0.27,2026-05-30,79
+Sebastian Abreu,Club Tijuana,Other,2025,17,1.35,1.5,0.12,2026-04-26,79
+Kyung-ho Chung,Gangwon Football Club,Other,2025,15,1.6,2.1,0.6,2026-05-17,79
+Phil Neville,Portland Timbers,Other,2025,14,1.0,1.1,-0.43,2026-05-24,79
+Jose Luis Garcia,Llaneros FC,Other,2025,20,1.25,0.8,-0.4,2025-11-14,79
+Marek Jarolim,MFK Karvina,Other,2025,19,1.26,0.7,-0.47,2026-04-25,79
+Thorsten Fink,Samsunspor,Turkey,2025,16,1.88,2.2,0.44,2026-05-16,78
+Bjorn Hamberg,Idrottsföreningen Elfsborg,Other,2025,11,1.64,1.5,0.45,2026-05-29,78
+David Gonzalez,CD América de Cali,Other,2025,12,1.92,2.2,0.58,2025-11-14,78
+Raffaele Palladino,Atalanta BC,Serie A,2025,39,1.59,1.2,0.36,2026-05-22,78
+Daniel Beichler,Fußballclub Red Bull Salzburg,Other,2025,13,1.15,1.1,0.15,2026-05-17,78
+Cesc Fabregas,Como 1907,Serie A,2025,44,1.91,1.7,0.98,2026-05-24,78
+Marko Mitrovic,New England Revolution,Other,2025,14,1.79,2.2,0.29,2026-05-24,78
+Filipe Coelho,Universitatea Craiova,Other,2025,17,2.0,2.3,0.94,2026-03-08,78
+Rene Weiler,D.C. United,Other,2025,15,1.2,1.1,-0.27,2026-05-24,77
+Sergey Bulatov,PFK Krylya Sovetov Samara,Russia,2025,9,1.22,1.22,0.0,2026-05-17,77
+Gil Lameiras,Vitória Guimarães SC,Primeira Liga,2025,9,1.11,1.11,-0.33,2026-05-16,77
+Antonio Mohamed,Deportivo Toluca,Other,2025,17,1.76,1.5,0.71,2026-04-26,77
+Takashi Kiyama,Fagiano Okayama Sports Club,Other,2024,29,1.07,0.6,-0.31,2025-12-06,76
+Savvas Pantelidis,Athlitiki Enosi Larisas,Other,2025,13,1.15,1.3,-0.46,2026-03-22,76
+Mile Sterjovski,Macarthur FC,Other,2025,26,1.31,1.0,-0.27,2026-04-24,76
+Ole Werner,RB Leipzig,Bundesliga,2025,38,1.95,2.1,0.63,2026-05-16,76
+Giannis Anastasiou,Panetolikos Agrinio,Other,2025,23,1.13,1.1,-0.22,2026-03-22,76
+Goncalo Feio,CD Tondela,Primeira Liga,2025,8,1.0,1.0,-1.0,2026-05-16,76
+Stephan Lichtsteiner,FC Basel 1893,Other,2025,18,1.11,1.0,-0.72,2026-05-17,76
+Michael Valkanis,Brisbane Roar,Other,2025,8,0.5,0.5,-0.5,2026-04-25,76
+Alexander Rubin,Västerås Sportklubb FK,Other,2025,10,1.2,1.2,-0.5,2026-05-31,76
+Marc Dos Santos,Los Angeles Football Club,Other,2025,15,1.6,1.1,0.47,2026-05-25,76
+Fredrik Holmberg,Göteborgs Atlet- och Idrottssällskap,Other,2025,11,1.36,1.5,0.45,2026-05-30,75
+Thomas Myhre,Hamarkameratene,Other,2025,10,1.7,1.7,0.1,2026-05-29,75
+Guillermo Almada,Real Oviedo,La Liga,2025,22,0.86,0.8,-0.68,2026-05-23,75
+Fumitake Miura,Yokohama FC,Other,2024,11,1.0,1.1,-0.27,2025-12-06,75
+Vitor Pereira,Nottingham Forest,Premier League,2025,20,1.5,1.8,0.65,2026-05-24,75
+Mariano Soso,Club Social y Deportivo Defensa y Justicia,Other,2025,16,1.19,0.9,-0.19,2026-05-04,74
+Even Sel,Sarpsborg 08 Fotballforening,Other,2025,11,1.27,1.1,-0.27,2026-05-29,74
+Lee-Roy Echteld,AZ Alkmaar,Eredivisie,2025,25,1.72,1.4,0.64,2026-05-17,74
+Diego Martinez,Club Atlético Huracán,Other,2025,16,1.38,1.3,0.25,2026-05-03,74
+Vadim Evseev,Dinamo Makhachkala,Russia,2025,14,1.0,0.5,-0.29,2026-05-17,74
+Vincent Kompany,Bayern Munich,Bundesliga,2025,59,2.54,2.3,2.19,2026-05-16,74
+Young-min Lee,Bucheon Football Club 1995,Other,2025,15,1.13,1.1,-0.27,2026-05-17,74
+Thomas Nrgaard,Sönderjyske Fodbold,Other,2025,9,2.22,2.22,0.67,2026-03-01,74
+Lucas Gonzalez Velez,Deportes Tolima,Other,2025,20,1.9,2.1,0.6,2025-11-14,74
+Leonardo Madelon,Club Atlético Unión,Other,2025,16,1.31,1.3,0.25,2026-05-02,74
+Go Kuroda,Zelvia,Other,2024,28,1.68,1.5,0.61,2025-12-06,74
+Morten Jensen,Viking Fotballklubb,Other,2025,10,2.7,2.7,1.9,2026-05-24,74
+Hubert Bodhert,Alianza FC,Other,2025,20,1.45,1.7,0.1,2025-11-14,73
+Ivan Leko,Club Brugge KV,Other,2025,28,2.25,2.5,1.39,2026-05-24,73
+Brian Priske,AC Sparta Prague,Other,2025,44,2.0,1.6,0.84,2026-04-25,73
+Ognjen Zaric,Sportclub Rheindorf Altach,Other,2025,15,1.4,1.3,-0.13,2026-05-16,73
+Noureddine Zekri,Al-Shabab Club,Other,2025,13,1.23,1.0,-0.23,2026-05-20,73
+Igor Stimac,HSK Zrinjski Mostar,Other,2025,12,1.08,0.9,-0.42,2026-02-26,73
+Alejandro Restrepo,Independiente Medellín,Other,2025,20,2.0,2.0,0.9,2025-11-14,73
+Michael Carrick,Manchester United,Premier League,2025,17,2.29,2.0,0.88,2026-05-24,73
+Tiago Margarido,CD Nacional,Primeira Liga,2025,19,0.95,1.3,-0.21,2026-05-16,73
+Rasmus Bertelsen,Randers FC,Other,2025,24,1.21,0.9,-0.25,2026-03-01,73
+Nicolas Sanchez,CF Monterrey,Other,2025,9,0.89,0.89,-0.33,2026-04-27,73
+Zoran Vasiljevic,FK IMT Belgrad,Other,2025,9,1.67,1.67,0.44,2026-04-08,73
+Felice Mazzu,Oud-Heverlee Leuven,Other,2025,28,1.11,0.6,-0.25,2026-05-23,73
+Henok Goitom,Degerfors IF,Other,2025,10,1.0,1.0,-0.4,2026-05-31,72
+Mikel Arteta,Arsenal FC,Premier League,2025,62,2.34,2.0,1.27,2026-05-24,72
+Franck Haise,Stade Rennais FC,Ligue 1,2025,12,2.08,1.9,0.83,2026-05-17,72
+Freyr Alexandersson,Sportsklubben Brann,Other,2025,17,0.82,1.3,-0.18,2026-05-29,72
+Mauricio Dulac,Al-Riyadh Saudi Club,Other,2025,14,1.29,1.4,-0.43,2026-05-21,72
+Matt Wells,Colorado Rapids,Other,2025,15,1.07,0.7,0.07,2026-05-24,72
+Roberth Bjorknesjo,Östers IF,Other,2024,8,1.0,1.0,-0.62,2025-11-09,71
+Sun-hong Hwang,Foundation Coorperation Hana Financial Group Inc. Football Club,Other,2025,15,1.07,1.0,0.07,2026-05-16,71
+Jair Ventura,Esporte Clube Vitória,Other,2025,17,1.29,1.2,-0.24,2026-05-31,71
+Jesper Srensen,Vancouver Whitecaps FC,Other,2025,14,2.29,2.0,1.57,2026-05-24,71
+Greg Vanney,Los Angeles Galaxy,Other,2025,15,1.33,1.5,0.0,2026-05-24,71
+Qurban Qurbanov,Qarabağ FK,Other,2025,16,1.56,1.0,-0.25,2026-02-24,71
+Tomislav Radotic,NK Osijek,Other,2025,13,1.38,1.1,-0.38,2026-05-22,71
+Albert Espigares,Puebla FC,Other,2025,17,0.76,0.8,-0.76,2026-04-25,71
+Jan Trousil,FK Pardubice,Other,2025,19,1.79,1.9,0.16,2026-04-25,71
+Abel Ferreira,Sociedade Esportiva Palmeiras,Other,2025,18,2.28,2.2,0.94,2026-05-31,70
+Fran Fernandez,Karpaty Lviv,Other,2025,14,1.57,1.8,0.71,2026-05-23,70
+Sergio Bueno,Mazatlán FC,Other,2025,14,1.07,1.1,-0.64,2026-04-26,70
+Jung-yong Chung,Jeonbuk Hyundai Motors,Other,2025,15,1.73,1.8,0.6,2026-05-17,70
+Cameron Knowles,Minnesota United FC,Other,2025,15,1.47,1.7,-0.27,2026-05-23,70
+Dejan Stankovic,Red Star Belgrade,Other,2025,13,2.62,2.7,1.46,2026-04-09,70
+Jakob Poulsen,Aarhus GF,Other,2025,28,2.14,2.0,0.89,2026-03-08,70
+Byeong-hoon Ryu,Football Club Anyang,Other,2025,15,1.33,1.5,0.2,2026-05-17,70
+Eric Quill,FC Dallas,Other,2025,15,1.67,1.7,0.53,2026-05-24,70
+Dean Smith,Charlotte Football Club,Other,2025,15,1.4,1.3,0.07,2026-05-24,69
+Leo Conde,Clube do Remo,Other,2025,14,1.07,1.2,-0.43,2026-06-01,69
+Arthur Papas,Cerezo Osaka,Other,2024,29,1.24,1.2,0.0,2025-12-06,69
+Nikolaos Papadopoulos,APO Levadiakos Football Club,Other,2025,33,1.76,0.8,0.67,2026-03-22,69
+Manuel Baum,FC Augsburg,Bundesliga,2025,22,1.5,1.2,-0.18,2026-05-16,69
+Artur Jorge,Cruzeiro Esporte Clube,Other,2025,10,2.0,2.0,0.4,2026-06-01,69
+Fernando Seabra,Coritiba Foot Ball Club,Other,2025,18,1.44,1.3,0.0,2026-05-30,69
+Pablo Mastroeni,Real Salt Lake,Other,2025,14,1.86,1.7,0.5,2026-05-23,69
+Juan Carlos Carcedo,FK Spartak Moskva,Russia,2025,15,1.93,2.0,0.27,2026-05-17,68
+Jani Honkavaara,Djurgårdens Idrottsförening,Other,2025,9,1.44,1.44,0.67,2026-05-22,68
+Yoann Damet,St. Louis City Soccer Club,Other,2025,14,1.14,1.5,-0.29,2026-05-23,68
+Brian Schmetzer,Seattle Sounders FC,Other,2025,13,1.85,1.8,0.46,2026-05-25,68
+Jose Riveiro,Allmänna Idrottsklubben,Other,2025,10,1.2,1.2,-0.4,2026-05-30,68
+David Healy,Linfield FC,Other,2025,8,1.0,1.0,-0.25,2025-08-28,67
+Pat Noonan,Football Club Cincinnati,Other,2025,15,1.33,1.4,-0.07,2026-05-24,67
+Igor Kostyuk,Dynamo Kyiv,Other,2025,21,2.19,1.9,1.19,2026-05-24,67
+Renato Gaucho,Club de Regatas Vasco da Gama,Other,2025,14,1.36,0.9,-0.29,2026-05-31,67
+Mario Kohnen,Royal Charleroi Sporting Club,Other,2025,9,1.89,1.89,0.67,2026-05-23,67
+Efrain Juarez,UNAM Pumas,Other,2025,17,2.12,2.1,1.0,2026-04-26,66
+Martin O'Neill,Celtic FC,Other,2025,21,2.29,2.2,0.95,2026-04-19,66
+Dieter Hecking,VfL Wolfsburg,Bundesliga,2025,9,1.0,1.0,-0.33,2026-05-16,66
+Vahid Halilhodzic,FC Nantes,Ligue 1,2025,8,0.75,0.75,-0.38,2026-05-08,66
+Jong-hwan Yoon,Incheon United Football Club,Other,2025,15,1.4,1.7,0.27,2026-05-16,66
+Fabio Ingolitsch,Sportklub Puntigamer Sturm Graz,Other,2025,17,1.82,1.8,0.59,2026-05-17,66
+Pavel Sustr,FK Dukla Prague,Other,2025,9,1.0,1.0,-0.33,2026-04-25,66
+Tadahiro Akiba,S-Pulse,Other,2024,29,1.21,0.9,-0.21,2025-12-06,65
+Julio Cesar Falcioni,Club Atlético Tucumán,Other,2025,8,1.12,1.12,-0.12,2026-05-03,65
+Eugen Polanski,Borussia Mönchengladbach,Bundesliga,2025,33,1.21,1.3,-0.15,2026-05-16,65
+Jeton Bekjiri,Shkendija Tetovo,Other,2025,16,1.25,1.0,-0.62,2026-02-26,65
+Jose Luis Mendilibar,Olympiakos Syndesmos Filathlon Peiraios,Other,2025,41,2.0,1.6,1.0,2026-03-22,65
+Kjetil Knutsen,Fotballklubben Bodø/Glimt,Other,2025,18,2.17,2.0,1.17,2026-05-29,65
+Leonel Alvarez,Atlético Bucaramanga,Other,2025,20,1.85,1.7,0.55,2025-11-14,64
+Petit,CD Santa Clara,Primeira Liga,2025,14,1.36,1.7,0.0,2026-05-16,64
+Warren Moon,Central Coast Mariners,Other,2025,26,1.23,1.3,-0.27,2026-04-25,64
+Franc Artiga,FC Rubin Kazan,Russia,2025,12,1.67,1.7,0.42,2026-05-17,64
+Zekirija Ramadani,FC Drita,Other,2025,16,1.25,1.4,-0.5,2026-02-26,64
+Ruben Insua,Club Atlético Barracas Central,Other,2025,16,1.31,1.6,0.0,2026-05-02,64
+Marco Giampaolo,US Cremonese,Serie A,2025,9,1.11,1.11,-0.44,2026-05-24,63
+Victor Sanchez,HNK Rijeka,Other,2025,14,1.36,1.5,0.07,2026-05-23,63
+Stephen Bradley,Shamrock Rovers,Other,2025,12,1.25,1.1,0.17,2025-12-18,63
+Dusan Kerkez,APS Atromitos Athinon,Other,2025,18,1.28,1.6,-0.17,2026-03-22,63
+Massimiliano Allegri,AC Milan,Serie A,2025,42,1.81,1.0,0.48,2026-05-24,63
+Cristian Chivu,Inter Milan,Serie A,2025,57,2.09,2.2,1.14,2026-05-23,63
+Alexander Medina,Club Estudiantes de La Plata,Other,2025,10,1.9,1.9,0.9,2026-05-03,63
+Pep Guardiola,Manchester City,Premier League,2025,63,2.16,2.3,1.33,2026-05-24,63
+Arthur Diles,Melbourne Victory,Other,2025,26,1.54,1.7,0.42,2026-04-25,63
+Pavlo Matviychenko,SC Poltava,Other,2025,25,0.36,0.4,-1.84,2026-05-23,63
+Alfredo Arias,Junior FC,Other,2025,20,1.75,1.5,0.5,2025-11-14,63
+Nenad Lalatovic,FK Novi Pazar,Other,2025,8,1.75,1.75,0.62,2026-04-09,62
+Carles Martinez,FC Toulouse,Ligue 1,2025,33,1.33,1.3,0.03,2026-05-10,62
+Dani Poyatos,Gamba Osaka,Other,2024,29,1.72,2.2,0.03,2025-12-06,62
+Jonathan Risueno,Rionegro Águilas,Other,2025,11,1.82,1.9,0.64,2025-11-14,62
+Diego Cocca,Atlas Guadalajara,Other,2025,17,1.53,1.3,-0.12,2026-04-26,61
+Sergey Semak,AO FK Zenit Sankt-Peterburg,Russia,2025,41,2.32,2.3,1.17,2026-05-17,61
+Hernan Torres,Millonarios FC,Other,2025,13,1.69,1.5,0.0,2025-11-13,61
+Hyun-seok Kim,Ulsan Hyundai Football Club,Other,2025,15,1.73,1.6,0.13,2026-05-17,61
+Claudio Ubeda,Club Atlético Boca Juniors,Other,2025,16,1.88,2.2,0.81,2026-05-02,61
+Hideo Oshima,Yokohama Marinos,Other,2024,12,1.58,1.8,0.5,2025-10-25,60
+Philipp Semlic,WSG Tirol,Other,2025,14,1.36,0.9,-0.64,2026-05-16,60
+Recep Ucar,Caykur Rizespor,Turkey,2025,20,1.35,1.4,0.0,2026-05-15,60
+Ilhan Palut,Konyaspor,Turkey,2025,14,1.5,1.7,0.14,2026-05-17,60
+Ferdinand Feldhofer,Grazer AK 1902,Other,2025,10,1.7,1.7,1.1,2026-05-16,60
+Jacob Neestrup,FC Copenhagen,Other,2025,28,1.39,1.4,-0.21,2026-03-07,60
+Razvan Lucescu,Panthessalonikios Athlitikos Omilos Konstantinoupoliton,Other,2025,8,1.38,1.38,0.62,2026-04-25,60
+Diego Arias,Atlético Nacional,Other,2025,9,2.22,2.22,1.11,2025-11-14,59
+Karl Marius Aksum,Mjällby Almänna Idrottsförening,Other,2025,10,1.5,1.5,0.3,2026-05-25,59
+Aleksandar Vukovic,Widzew Lodz,Other,2025,11,1.64,1.5,0.36,2026-05-23,59
+Emre Belozoglu,Kasimpasa,Turkey,2025,20,1.1,1.5,-0.45,2026-05-17,59
+Stanislav Cherchesov,RFK Akhmat Grozny,Russia,2025,32,1.25,1.1,-0.06,2026-05-17,59
+Jens Gustafsson,BK Häcken,Other,2025,13,1.62,2.0,0.31,2026-05-31,59
+Mikhail Galaktionov,"Футбольный клуб ""Локомотив"" Москва",Russia,2025,40,1.7,1.2,0.4,2026-05-17,59
+Esteban Solari,CF Pachuca,Other,2025,17,1.82,1.7,0.35,2026-04-26,58
+Ulf Kristiansson,Idrottsföreningen  Brommapojkarna,Other,2025,10,1.5,1.5,-0.1,2026-05-31,58
+Facundo Sava,Club Atlético Sarmiento,Other,2025,16,1.19,1.3,-0.44,2026-05-03,58
+Kalle Karlsson,Hammarby IF,Other,2025,11,1.55,1.4,1.0,2026-05-31,58
+Eugen Neagoe,Petrolul Ploiesti,Other,2025,20,1.3,1.3,-0.05,2026-03-07,57
+Alexander Zorniger,Odense Boldklub,Other,2025,27,1.44,1.2,0.22,2026-03-01,57
+Steve Colpaert,Zulte Waregem,Other,2025,8,2.38,2.38,1.0,2026-05-09,57
+Albert Riera,Eintracht Frankfurt,Bundesliga,2025,14,1.21,1.0,0.07,2026-05-16,57
+Byung-su Kim,Daegu FC,Other,2024,11,1.55,1.7,0.27,2025-11-08,57
+Henning Berg,Omonia Nicosia,Other,2025,14,1.64,1.1,0.93,2026-02-26,56
+Aleksandar Stanojevic,Fatih Karagümrük,Turkey,2025,17,1.24,1.7,-0.29,2026-05-16,56
+Jens Berthel Askou,Motherwell FC,Scotland,2025,35,1.63,1.1,0.63,2026-04-11,56
+Daniele De Rossi,Genoa CFC,Serie A,2025,29,1.21,1.1,-0.21,2026-05-24,55
+Oleg Shandruk,NK Veres Rivne,Other,2025,32,1.06,0.9,-0.34,2026-05-24,55
+Marek Papszun,Legia Warszawa,Other,2025,16,1.88,2.1,0.44,2026-05-23,55
+Dietmar Kuhbauer,LASK,Other,2025,23,2.22,2.1,0.96,2026-05-17,55
+Nuno Espirito Santo,West Ham United,Premier League,2025,37,1.22,1.1,-0.24,2026-05-24,55
+Bruno Baltazar,Radomiak Radom,Other,2025,8,1.38,1.38,-0.38,2026-05-23,55
+Oscar Garcia,Ajax Amsterdam,Eredivisie,2025,8,1.5,1.5,0.88,2026-05-17,55
+Guillermo Hoyos,Club Internacional de Fútbol Miami,Other,2025,8,2.38,2.38,1.25,2026-05-25,54
+Robbie Keane,Ferencvárosi TC,Other,2025,18,1.89,1.7,0.22,2026-03-18,54
+Rolan Gusev,FK Dinamo Moskva,Russia,2025,20,1.6,1.6,0.6,2026-05-17,54
+Fernando Diniz,Sport Club Corinthians Paulista,Other,2025,8,1.75,1.75,0.25,2026-05-30,54
+Mauricio Pellegrino,Club Atlético Lanús,Other,2025,16,1.5,1.5,0.19,2026-05-02,53
+Luis Garcia,Sevilla FC,La Liga,2025,9,1.33,1.33,-0.22,2026-05-23,53
+Quique Sanchez Flores,Deportivo Alavés,La Liga,2025,12,1.33,1.5,-0.08,2026-05-23,53
+Hiroshi Jofuku,Tokyo Verdy,Other,2024,32,1.09,0.8,-0.59,2025-12-06,53
+Odair Hellmann,Clube Atlético Paranaense,Other,2025,18,1.67,1.4,0.33,2026-05-30,53
+Ricardo Zielinski,Club Atlético Belgrano,Other,2025,16,1.62,1.4,0.25,2026-05-03,53
+Jovan Damjanovic,OFK Beograd,Other,2025,9,1.56,1.56,0.33,2026-04-03,53
+Rafael Benitez,Panathinaikos Athlitikos Omilos,Other,2025,35,1.94,2.3,0.57,2026-03-22,52
+Maximilian Senft,SV Ried,Other,2025,20,1.4,1.4,0.0,2026-05-16,52
+Jorge Jesus,Al-Nassr Football Club,Other,2025,34,2.53,2.5,1.85,2026-05-21,52
+Didier Tholot,FC Sion,Other,2025,38,1.66,2.2,0.61,2026-05-17,52
+Dick Schreuder,NEC Nijmegen,Eredivisie,2025,40,1.85,1.6,0.65,2026-05-17,52
+Enrico Maaen,FC St. Gallen 1879,Other,2025,38,1.84,1.9,0.66,2026-05-17,51
+Thomas Thomasberg,Pogon Szczecin,Other,2025,24,1.46,1.4,0.12,2026-05-23,51
+Vagner Mancini,Red Bull Bragantino,Other,2025,18,1.61,2.1,0.33,2026-05-31,51
+Radoslav Kovac,FC Slovan Liberec,Other,2025,30,1.53,1.2,0.43,2026-04-25,50
+Guillermo Barros Schelotto,Club Atlético Vélez Sársfield,Other,2025,16,1.75,1.4,0.38,2026-05-04,50
+Maciej Skorza,Urawa Red Diamonds,Other,2024,14,1.57,1.5,0.07,2025-12-06,50
+Danny Rohl,Rangers FC,Scotland,2025,34,2.06,2.1,1.18,2026-04-12,50
+Gian Piero Gasperini,Associazione Sportiva Roma,Serie A,2025,49,1.84,2.2,0.67,2026-05-24,50
+Jorge Almiron,Club Atlético Rosario Central,Other,2025,16,1.75,2.0,0.25,2026-05-03,50
+Leonardo Jardim,Clube de Regatas do Flamengo,Other,2025,14,2.14,2.0,1.07,2026-05-30,50
+Adam Griffiths,Perth Glory,Other,2025,24,1.25,1.1,-0.12,2026-04-25,50
+Tae-ha Park,Football Club Pohang Steelers,Other,2025,15,1.47,1.6,0.0,2026-05-17,49
+Francesco Farioli,FC Porto,Primeira Liga,2025,47,2.38,2.0,1.15,2026-05-16,49
+Rob Edwards,Wolverhampton Wanderers,Premier League,2025,30,0.8,0.7,-0.63,2026-05-24,49
+Rene Rosero,Asociación Deportivo Pasto,Other,2025,8,1.12,1.12,0.25,2025-11-14,49
+Luis Enrique,Paris Saint-Germain,Ligue 1,2025,59,2.22,2.0,1.41,2026-05-17,49
+Franclim Carvalho,S. A. F. Botafogo,Other,2025,8,1.25,1.25,0.38,2026-05-30,48
+Diego Flores,Instituto Atlético Central Córdoba,Other,2025,12,1.67,1.4,0.25,2026-05-05,48
+Igor Kovalevich,Neman Grodno,Other,2025,8,1.62,1.62,0.25,2025-08-28,48
+Hansi Flick,FC Barcelona,La Liga,2025,57,2.37,2.1,1.42,2026-05-23,48
+Zdenko Frtala,FK Teplice,Other,2025,30,0.97,0.8,-0.3,2026-04-25,48
+Nicolas Diez,Asociación Atlética Argentinos Juniors,Other,2025,16,1.81,2.0,0.25,2026-05-03,47
+Pierre Sage,RC Lens,Ligue 1,2025,34,2.06,1.7,0.91,2026-05-17,47
+Luis Zubeldia,Fluminense Football Club,Other,2025,18,1.72,1.5,0.28,2026-06-01,47
+Alfredo Berti,Club Sportivo Independiente Rivadavia,Other,2025,16,2.12,1.9,0.88,2026-05-03,46
+Leszek Ojrzynski,Zaglebie Lubin,Other,2025,34,1.41,0.7,0.21,2026-05-23,46
+Martin Demichelis,RCD Mallorca,La Liga,2025,12,1.5,1.4,0.25,2026-05-23,46
+Mark Milligan,Newcastle United Jets,Other,2025,26,1.85,1.8,0.62,2026-04-25,46
+Hernan Herrera,Once Caldas,Other,2025,20,1.35,1.7,-0.15,2025-11-14,46
+David Artell,Grimsby Town,Other,2025,8,2.25,2.25,0.62,2026-02-15,46
+Luciano Spalletti,Juventus FC,Serie A,2025,38,1.87,1.9,0.68,2026-05-24,46
+Andrey Talalaev,FK Baltika,Russia,2025,38,1.45,1.0,0.42,2026-05-17,46
+Roberto D'Aversa,Torino FC,Serie A,2025,12,1.5,1.5,0.25,2026-05-24,45
+Takayuki Yoshida,Rakuten Vissel Kobe,Other,2024,29,1.59,1.5,0.28,2025-12-06,45
+Matthias Jaissle,Al-Ahli Saudi Football Club,Other,2025,34,2.38,2.2,1.35,2026-05-20,45
+Airton Andrioli,Adelaide United,Other,2025,26,1.65,2.0,0.38,2026-04-26,45
+Satoshi Yamaguchi,Shonan Bellmare,Other,2024,29,0.97,0.7,-0.59,2025-11-30,45
+Gonzalo Garcia,HNK Hajduk Split,Other,2025,40,1.88,1.8,0.62,2026-05-22,45
+Sergio Conceicao,Al-Ittihad Football Club,Other,2025,30,1.53,1.3,0.1,2026-05-21,45
+Rafa Gorak,GKS GieKSa Katowice Spółka Akcyjna,Other,2025,34,1.47,1.4,0.18,2026-05-23,45
+Urs Fischer,1.FSV Mainz 05,Bundesliga,2025,27,1.67,1.6,0.22,2026-05-16,45
+Gerardo Seoane,BSC Young Boys,Other,2025,32,1.25,1.3,0.19,2026-05-17,44
+Esteban Gonzalez,Querétaro FC,Other,2025,17,1.18,1.4,-0.24,2026-04-25,44
+Hans Erik degaard,Lillestrøm Sportsklubb,Other,2025,11,1.73,1.6,0.55,2026-05-25,44
+Robin Veldman,SC Heerenveen,Eredivisie,2025,38,1.58,2.0,0.18,2026-05-17,44
+Pellegrino Matarazzo,Real Sociedad,La Liga,2025,26,1.69,1.1,0.27,2026-05-23,43
+Saad Al-Shehri,Al-Ettifaq Football Club,Other,2025,34,1.47,1.2,-0.12,2026-05-21,43
+Miroslav Tanjga,FK Vojvodina Novi Sad,Other,2025,30,2.07,2.2,0.87,2026-04-08,43
+Sergen Yalcn,Beşiktaş Jimnastik Kulübü,Turkey,2025,33,1.73,1.4,0.55,2026-05-15,43
+Chris Greenacre,Wellington Phoenix,Other,2025,8,1.62,1.62,-0.25,2026-04-24,41
+Ricardo Rodriguez,Hitachi Kashiwa Reysol,Other,2024,31,2.16,2.4,0.87,2025-12-06,41
+Nicky Hayen,KRC Genk,Other,2025,27,1.74,1.7,0.3,2026-05-23,41
+Murad Musaev,FK Krasnodar,Russia,2025,43,2.19,2.1,1.3,2026-05-17,41
+Nikola Safaric,NK Varazdin,Other,2025,38,1.5,1.7,0.0,2026-05-23,41
+Rui Borges,Sporting CP,Primeira Liga,2025,49,2.14,1.8,1.51,2026-05-16,41
+Antoine Kombouare,Paris FC,Ligue 1,2025,11,1.91,1.8,0.91,2026-05-17,40
+Igor Osinjkin,FK Sochi,Russia,2025,26,0.81,1.3,-0.92,2026-05-17,40
+Martin Hysky,FC Viktoria Plzen,Other,2025,27,1.78,1.3,0.37,2026-04-25,40
+Eduardo Coudet,Club Atlético River Plate,Other,2025,8,2.25,2.25,1.25,2026-05-03,40
+Okan Buruk,Galatasaray,Turkey,2025,46,2.02,1.6,0.96,2026-05-17,40
+Gary O'Neil,RC Strasbourg Alsace,Ligue 1,2025,23,1.57,1.3,0.3,2026-05-17,39
+Gustavo Quinteros,Club Atlético Independiente de Avellaneda,Other,2025,16,1.5,1.5,0.25,2026-05-02,39
+Francisco Lopez,Independiente Santa Fe,Other,2025,8,1.75,1.75,0.38,2025-11-14,38
+Julio Velazquez,Levski Sofia,Other,2025,8,1.38,1.38,-0.12,2025-08-28,38
+Fatih Tekke,Trabzonspor,Turkey,2025,34,2.03,1.8,0.65,2026-05-17,38
+Gwi-jae Jo,Kyoto Purple Sanga,Other,2024,30,1.87,1.9,0.67,2025-12-06,38
+Stanimir Stoilov,Göztepe,Turkey,2025,34,1.62,1.3,0.29,2026-05-16,38
+Jrgen Vik,Tromsø Idrettslag,Other,2025,13,1.92,1.6,0.31,2026-05-29,37
+Pericles Chamusca,Al-Taawoun Football Club,Other,2025,34,1.56,1.2,0.38,2026-05-21,37
+Niko Kovac,Borussia Dortmund,Bundesliga,2025,52,1.98,2.1,0.79,2026-05-16,37
+Ivan Fedyk,Rukh Lviv,Other,2025,33,0.82,0.2,-0.85,2026-05-24,37
+Zeljko Kopic,FC Dinamo 1948,Other,2025,30,1.73,1.4,0.47,2026-03-09,37
+Maurice Steijn,Sparta Rotterdam,Eredivisie,2025,37,1.32,0.6,-0.43,2026-05-17,37
+Eduardo Dominguez,Clube Atlético Mineiro,Other,2025,14,1.57,1.6,0.07,2026-05-31,36
+Radovan Curcic,FK Javor-Matis Ivanjica,Other,2025,29,1.14,1.2,-0.34,2026-04-08,36
+Nickolai Lund,Viborg FF,Other,2025,29,1.55,1.4,0.38,2026-03-07,36
+Viktor Skrypnyk,Zorya Lugansk,Other,2025,31,1.48,1.8,0.16,2026-05-23,36
+Adrian Siemieniec,Jagiellonia Bialystok,Other,2025,48,1.71,1.8,0.46,2026-05-23,36
+Sebastian Oliveros,Fortaleza CEIF,Other,2025,20,1.75,1.7,0.3,2025-11-14,36
+Patrick Rahmen,FC Winterthur,Other,2025,29,0.72,0.8,-1.31,2026-05-16,35
+Christophe Galtier,Neom Sports Club,Other,2025,34,1.32,1.3,-0.15,2026-05-21,35
+Carlos Tevez,Club Atlético Talleres,Other,2025,16,1.62,1.6,0.25,2026-05-02,35
+Aurelio Vidmar,Melbourne City FC,Other,2025,26,1.46,1.7,0.0,2026-04-26,35
+Mateusz Stolarski,Motor Lublin Spółka Akcyjna,Other,2025,34,1.26,1.2,-0.21,2026-05-23,35
+Martin Falk,IFK Norrköping,Other,2024,30,0.97,0.7,-0.57,2025-11-09,35
+Nuri Sahin,Basaksehir FK,Turkey,2025,31,1.77,1.8,0.77,2026-05-16,34
+Takis Lemonis,FK Radnicki Nis,Other,2025,12,1.42,1.4,-0.08,2026-04-08,34
+Ben Olsen,Houston Dynamo,Other,2025,14,1.57,1.6,-0.29,2026-05-24,34
+John McGlynn,Falkirk FC,Other,2025,37,1.49,1.3,-0.03,2026-04-18,34
+Jacek Zielinski,Korona Kielce,Other,2025,34,1.26,1.0,0.0,2026-05-23,34
+Daniel Mysliwiec,Piast Gliwice,Other,2025,24,1.42,1.2,0.0,2026-05-23,33
+Mladen Bartulovic,TOV FK Metalist 1925 Kharkiv,Other,2025,35,1.8,1.6,0.71,2026-05-24,33
+Paulo Pezzolano,Sport Club Internacional,Other,2025,12,1.58,1.3,0.33,2026-05-31,32
+Derek McInnes,Heart of Midlothian FC,Scotland,2025,34,2.06,1.9,0.85,2026-04-11,32
+Martin Palermo,Fortaleza Esporte Clube,Other,2024,17,1.65,1.9,-0.06,2025-12-07,32
+Paulo Fonseca,Olympique Lyon,Ligue 1,2025,44,1.86,1.4,0.55,2026-05-17,32
+Kent Nielsen,Silkeborg IF,Other,2025,29,1.03,0.2,-0.66,2026-03-01,31
+Vitaliy Ponomaryov,LNZ Cherkasy,Other,2025,34,2.03,1.6,0.74,2026-05-24,31
+Mariusz Misiura,Wisla Plock,Other,2025,34,1.35,1.3,-0.12,2026-05-23,31
+Ian Cathro,GD Estoril Praia,Primeira Liga,2025,34,1.15,0.6,-0.09,2026-05-16,31
+Jonatan Alba,FK Rostov,Russia,2025,38,1.11,1.1,-0.26,2026-05-17,30
+Michael Hansen,FC Fredericia,Other,2025,25,1.2,1.3,-0.72,2026-03-01,30
+Joao Pereira,Alanyaspor,Turkey,2025,34,1.09,1.1,0.0,2026-05-16,30
+Sandro Perkovic,FC Noah Yerevan,Other,2025,16,1.38,1.7,-0.12,2026-02-26,30
+Shigetoshi Hasebe,Kawasaki Frontale,Other,2024,30,1.4,1.2,0.1,2025-12-06,30
+Adrian Mihalcea,UTA Arad,Other,2025,30,1.43,1.4,-0.17,2026-03-07,29
+Carlos Vicens,SC Braga,Primeira Liga,2025,57,1.89,1.6,0.96,2026-05-16,29
+David Hubert,Union Saint-Gilloise,Other,2025,36,1.92,2.0,0.5,2026-05-24,29
+Olivier Pantaloni,FC Lorient,Ligue 1,2025,34,1.32,1.2,-0.09,2026-05-17,28
+John van den Brom,FC Twente Enschede,Eredivisie,2025,33,1.91,2.0,0.85,2026-05-17,28
+Merlin Polzin,Hamburger SV,Bundesliga,2025,37,1.19,1.2,-0.38,2026-05-16,28
+Constantin Galca,FC Rapid 1923,Other,2025,30,1.87,1.7,0.57,2026-03-08,28
+Bronislav Cervenka,FC Zlin,Other,2025,30,1.13,0.8,-0.37,2026-04-25,28
+Anthony Correia,SC Telstar,Eredivisie,2025,39,1.26,1.6,0.1,2026-05-17,27
+Christian Ilzer,TSG 1899 Hoffenheim,Bundesliga,2025,36,1.78,1.5,0.44,2026-05-16,27
+Peter Bosz,PSV Eindhoven,Eredivisie,2025,47,2.21,1.9,1.38,2026-05-17,27
+Vincent Euvrard,Standard Liège,Other,2025,35,1.43,1.7,0.03,2026-05-23,27
+Sebastian Hoene,VfB Stuttgart,Bundesliga,2025,52,1.83,1.5,0.67,2026-05-16,27
+Des Buckingham,Al-Kholood Club,Other,2025,34,0.97,0.8,-0.65,2026-05-21,27
+Myong-hwi Kim,Avispa Fukuoka,Other,2024,30,1.17,1.2,-0.07,2025-12-06,27
+Jindrich Trpisovsky,SK Slavia Prague,Other,2025,38,1.95,2.5,0.68,2026-04-25,26
+Mattia Croci-Torti,FC Lugano,Other,2025,42,1.69,1.8,0.31,2026-05-17,26
+Habib Beye,Olympique Marseille,Ligue 1,2025,12,1.58,1.6,-0.08,2026-05-17,25
+Sebastien Pocognoli,AS Monaco,Ligue 1,2025,35,1.46,1.7,-0.06,2026-05-17,25
+Christos Kontis,Omilos Filathlon Irakliou FC,Other,2025,25,1.56,1.7,-0.04,2026-04-25,25
+Hugo Oliveira,FC Famalicão,Primeira Liga,2025,34,1.65,2.0,0.38,2026-05-16,24
+Wouter Vrancken,Sint-Truidense VV,Other,2025,40,1.78,1.4,0.38,2026-05-24,24
+Antonio Conte,SSC Napoli,Serie A,2025,50,1.86,2.0,0.4,2026-05-24,24
+Luis Castro,Levante UD,La Liga,2025,22,1.45,1.9,-0.09,2026-05-23,24
+Dick Lukkien,FC Groningen,Eredivisie,2025,35,1.37,1.7,0.03,2026-05-17,24
+Jens Olsen,FC Nordsjaelland,Other,2025,26,1.54,1.6,-0.04,2026-03-01,23
+Laszlo Balint,SC Otelul Galati,Other,2025,30,1.37,1.1,0.23,2026-03-08,23
+Stephan Helm,Austria Vienna,Other,2025,36,1.5,1.1,0.03,2026-05-17,23
+Jocelyn Gourvennec,Servette FC,Other,2025,38,1.39,2.3,0.29,2026-05-16,23
+Jaroslav Vesely,"Bohemians Praha 1905, a.s.",Other,2025,30,1.2,1.6,-0.3,2026-04-25,23
+Paolo Vanoli,ACF Fiorentina,Serie A,2025,38,1.39,1.6,-0.05,2026-05-22,23
+Mario Kovacevic,GNK Dinamo Zagreb,Other,2025,46,2.11,2.6,1.28,2026-05-23,22
+Toru Oniki,Kashima Antlers FC,Other,2024,30,2.13,2.0,0.93,2025-11-08,22
+Cesar Peixoto,Gil Vicente FC,Primeira Liga,2025,34,1.47,1.0,0.26,2026-05-16,22
+Patrick van Leeuwen,Kryvbas Kryvyi Rig,Other,2025,32,1.59,1.7,0.22,2026-05-23,21
+Danny Buijs,Fortuna Sittardia Combinatie,Eredivisie,2025,36,1.17,1.0,-0.39,2026-05-17,20
+John Carver,Lechia Gdansk,Other,2025,34,1.26,0.7,-0.09,2026-05-23,20
+Bruno Genesio,LOSC Lille,Ligue 1,2025,46,1.65,2.0,0.35,2026-05-17,20
+Vasco Seabra,FC Arouca,Primeira Liga,2025,34,1.24,1.6,-0.5,2026-05-16,20
+Vasco Botelho da Costa,Moreirense FC,Primeira Liga,2025,34,1.26,0.9,-0.35,2026-05-16,19
+Eric Roy,Stade Brestois 29,Ligue 1,2025,34,1.15,0.6,-0.35,2026-05-17,19
+Kenta Hasegawa,Nagoya Grampus Eight,Other,2024,30,1.07,1.2,-0.47,2025-12-06,19
+Michael Skibbe,Sanfrecce Hiroshima,Other,2024,30,1.73,1.8,0.37,2025-11-30,18
+Diego Simeone,Atlético de Madrid,La Liga,2025,64,1.73,1.3,0.47,2026-05-24,18
+David Horejs,FC Hradec Kralove,Other,2025,30,1.63,2.2,0.3,2026-04-25,18
+Marcin Brosz,Termalica Bruk-Bet Nieciecza Klub Sportowy,Other,2025,34,1.0,1.2,-0.65,2026-05-23,18
+Jalel Kadri,Al-Hazem Sport Club,Other,2025,34,1.24,1.4,-0.56,2026-05-21,18
+Mario Gregurina,Slaven Belupo Koprivnica,Other,2025,36,1.14,0.6,-0.42,2026-05-22,18
+Fabian Hurzeler,Brighton & Hove Albion,Premier League,2025,43,1.44,1.6,0.33,2026-05-24,17
+Mario Frick,FC Luzern,Other,2025,38,1.39,2.0,0.26,2026-05-16,17
+Elias Charalambous,FCSB,Other,2025,46,1.43,1.6,0.13,2026-03-07,17
+Robin van Persie,Feyenoord Rotterdam,Eredivisie,2025,45,1.64,1.7,0.42,2026-05-17,17
+Jose Gomes,Al-Fateh Club,Other,2025,34,1.09,0.9,-0.41,2026-05-21,17
+Zaur Tedeev,Akron Togliatti,Russia,2025,36,0.92,0.6,-0.67,2026-05-17,17
+Christophe Pelissier,AJ Auxerre,Ligue 1,2025,34,1.0,1.6,-0.29,2026-05-17,16
+Arne Slot,Liverpool FC,Premier League,2025,57,1.63,1.1,0.39,2026-05-24,16
+Marcelino,Villarreal CF,La Liga,2025,49,1.61,1.7,0.41,2026-05-24,16
+Steven Pressley,Dundee FC,Scotland,2025,35,1.03,1.0,-0.54,2026-04-11,16
+Pedro Emanuel,Al-Fayha FC,Other,2025,34,1.12,1.1,-0.38,2026-05-21,16
+Lubos Kozel,FK Jablonec,Other,2025,30,1.7,1.3,0.27,2026-04-25,15
+Ole Kevin Knappen,Bryne FK,Other,2024,30,1.03,1.1,-0.63,2025-11-30,15
+Niels Frederiksen,Lech Poznan,Other,2025,50,1.78,2.2,0.5,2026-05-23,15
+Inigo Perez,Rayo Vallecano,La Liga,2025,56,1.61,2.1,0.32,2026-05-23,15
+Michal Gasparik,Górnik Zabrze,Other,2025,34,1.65,2.1,0.35,2026-05-23,15
+Carlos Cuesta,Parma Calcio 1913,Serie A,2025,41,1.24,1.1,-0.39,2026-05-24,15
+Frederic Taquin,RAAL La Louvière,Other,2025,36,0.94,0.9,-0.42,2026-05-09,14
+Selcuk Inan,Kocaelispor,Turkey,2025,34,1.09,0.7,-0.35,2026-05-17,14
+Mario Carevic,HNK Gorica,Other,2025,36,1.14,1.3,-0.22,2026-05-23,14
+Maurizio Sarri,Società Sportiva Lazio S.p.A.,Serie A,2025,42,1.52,1.7,0.14,2026-05-23,14
+Ruben den Uil,Excelsior Rotterdam,Eredivisie,2025,35,1.09,1.2,-0.4,2026-05-17,14
+Rikizo Matsuhashi,Tokyo Football Club,Other,2024,31,1.52,1.9,0.03,2025-12-06,14
+Kasper Hjulmand,Bayer 04 Leverkusen,Bundesliga,2025,48,1.75,1.4,0.52,2026-05-16,13
+Manolo Gonzalez,RCD Espanyol Barcelona,La Liga,2025,40,1.23,0.9,-0.3,2026-05-23,13
+Jose Bordalas,Getafe CF,La Liga,2025,41,1.39,1.6,0.1,2026-05-23,12
+Didier Digard,Le Havre AC,Ligue 1,2025,34,1.03,0.9,-0.35,2026-05-17,12
+David Gray,Hibernian FC,Scotland,2025,40,1.4,1.6,0.3,2026-04-11,11
+Andoni Iraola,AFC Bournemouth,Premier League,2025,40,1.42,1.8,0.02,2026-05-24,10
+Ales Majer,FK Mlada Boleslav,Other,2025,30,1.17,1.7,-0.27,2026-04-25,10
+Robert Ilyes,FK Csikszereda Miercurea Ciuc,Other,2025,30,1.07,1.6,-0.93,2026-03-06,10
+Carlos Corberan,Valencia CF,La Liga,2025,43,1.42,1.7,0.0,2026-05-23,10
+Alexandre Dujeux,Angers SCO,Ligue 1,2025,34,1.06,0.7,-0.56,2026-05-17,10
+Bogdan Andone,ACSC FC Arges,Other,2025,30,1.67,1.6,0.3,2026-03-08,9
+Custodio,FC Alverca,Primeira Liga,2025,35,1.11,1.2,-0.6,2026-05-16,9
+Henry van der Vegt,PEC Zwolle,Eredivisie,2025,36,1.11,1.0,-0.72,2026-05-17,9
+Rick Kruys,FC Volendam,Eredivisie,2025,38,1.08,0.8,-0.45,2026-05-17,8
+Jim Goodwin,Dundee United FC,Scotland,2025,40,1.32,1.5,-0.15,2026-04-11,8
+Kosta Runjaic,Udinese Calcio,Serie A,2025,41,1.37,1.4,-0.05,2026-05-24,7
+Keith Andrews,Brentford FC,Premier League,2025,45,1.51,0.9,0.24,2026-05-24,7
+Marco Silva,Fulham FC,Premier League,2025,45,1.49,1.2,0.02,2026-05-24,7
+Eder Sarabia,Elche CF,La Liga,2025,42,1.24,1.7,-0.07,2026-05-23,7
+Alexander Blessin,FC St. Pauli,Bundesliga,2025,38,0.92,0.3,-0.82,2026-05-16,6
+Manuel Pellegrini,Real Betis Balompié,La Liga,2025,55,1.69,1.6,0.45,2026-05-23,6
+Ron Jans,FC Utrecht,Eredivisie,2025,50,1.46,2.2,0.28,2026-05-17,6
+Fabio Grosso,US Sassuolo,Serie A,2025,40,1.3,1.1,-0.15,2026-05-24,6
+Issame Charai,KVC Westerlo,Other,2025,40,1.3,1.3,-0.18,2026-05-23,5
+Ernesto Valverde,Athletic Bilbao,La Liga,2025,52,1.19,1.0,-0.46,2026-05-23,5
+Frederik Vanderbiest,KV Mechelen,Other,2025,40,1.27,0.6,-0.32,2026-05-24,5
+Regis Le Bris,Sunderland AFC,Premier League,2025,42,1.43,1.4,-0.1,2026-05-24,5
+Carl Hoefkens,NAC Breda,Eredivisie,2025,35,0.83,0.7,-0.74,2026-05-17,5
+Frank Schmidt,1. Fußballclub Heidenheim 1846,Bundesliga,2025,36,0.81,1.2,-0.75,2026-05-16,5
+Fabio Pisacane,Cagliari Calcio,Serie A,2025,41,1.2,1.3,-0.24,2026-05-24,5
+Unai Emery,Aston Villa,Premier League,2025,55,1.89,1.7,0.44,2026-05-24,5
+Eusebio Di Francesco,US Lecce,Serie A,2025,40,1.02,1.1,-0.57,2026-05-24,5
+Vincenzo Italiano,Bologna Football Club 1909,Serie A,2025,56,1.55,1.4,0.07,2026-05-23,4
+Alessio Lisci,CA Osasuna,La Liga,2025,42,1.21,0.8,0.05,2026-05-23,4
+David Moyes,Everton FC,Premier League,2025,41,1.27,0.9,-0.15,2026-05-24,4
+Melvin Boel,Go Ahead Eagles,Eredivisie,2025,46,1.11,1.2,-0.13,2026-05-17,4
+Claudio Giraldez,Celta de Vigo,La Liga,2025,55,1.51,1.0,0.15,2026-05-23,3
+Daniel Farke,Leeds United,Premier League,2025,44,1.34,1.8,-0.05,2026-05-24,3
+Eddie Howe,Newcastle United,Premier League,2025,58,1.47,1.0,0.21,2026-05-24,3
+Michel,Girona FC,La Liga,2025,40,1.1,0.7,-0.4,2026-05-23,2
+Oliver Glasner,Crystal Palace,Premier League,2025,59,1.44,0.9,0.14,2026-05-24,2
+Julian Schuster,SC Freiburg,Bundesliga,2025,53,1.66,1.6,0.28,2026-05-16,2
