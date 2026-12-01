@@ -320,7 +320,7 @@ async function loadRumours() {
           <span class="chip" onclick="location.href='/coach/${encodeURIComponent(c.name)}'">
             <span class="ava sm" style="background:color-mix(in srgb,var(--accent) 18%,transparent)"><b>${c.name.trim()[0]}</b></span>
             <span><span class="cn">${c.name}</span><br>
-            <span class="cv">coach · ${c.risk}% departure risk · ${c.club}</span></span>
+            <span class="cv">${c.risk != null ? 'coach · ' + c.risk + '% departure risk · ' + c.club : 'unattached · last at ' + c.club}</span></span>
           </span>`).join('')}</div>
       </div>`;
     }).join('');

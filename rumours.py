@@ -39,13 +39,21 @@ def _name_index(df):
 
 # module-level coach index built by app.py from the Coach Radar
 COACH_INDEX = {}
+COACH_AMBIGUOUS = {}   # surname -> [candidate entries] when several managers share it
 
-def _match_coaches(text, coach_index):
+def _match_coaches(text, coach_index, ambiguous=None):
     low = _norm(text)
     hits = {}
     for name, c in coach_index.items():
         if " " in name and name in low and name not in hits:
             hits[name] = c
+    if ambiguous:
+        for surname, cands in ambiguous.items():
+            if surname in hits or surname not in low:
+                continue
+            with_club = [c for c in cands if _norm(c["club"]) in low]
+            if len(with_club) == 1:   # club context resolves it — otherwise stay silent
+                hits[surname] = with_club[0]
     return sorted(hits.values(), key=lambda c: -len(c["name"]))
 
 def _match_players(text, name_index, players_df):
@@ -88,7 +96,7 @@ def fetch_rumours(players_df):
                 continue
             text = headline + " " + body
             matched = _match_players(text, NAME_INDEX, players_df)
-            coaches = _match_coaches(text, COACH_INDEX)
+            coaches = _match_coaches(text, COACH_INDEX, COACH_AMBIGUOUS)
             if not matched and not coaches:
                 continue
             items.append({"headline": headline, "body": body.strip(), "time": tmap.get(headline, ""),

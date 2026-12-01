@@ -89,10 +89,35 @@ def api_latest_transfers():
     } for _, r in rows.iterrows()])
 rumours_mod.NAME_INDEX = rumours_mod._name_index(latest)
 if not coach_radar.empty:
-    rumours_mod.COACH_INDEX = {
+    _cidx = {
         rumours_mod._norm(r["manager"]): {"name": r["manager"], "club": r["club"],
                                           "league": r["league"], "risk": int(r["p_depart"])}
         for _, r in coach_radar.iterrows() if " " in r["manager"]}
+    # recent departed managers (Alonso-style headlines): matched as "unattached"
+    if not coach_stints.empty:
+        _recent = (coach_stints[coach_stints["stint_end"] >= "2024-07-01"]
+                   .sort_values("stint_end").groupby("manager").tail(1))
+        for _, r in _recent.iterrows():
+            _k = rumours_mod._norm(r["manager"])
+            if _k in _cidx or " " not in r["manager"]:
+                continue
+            _cidx[_k] = {"name": r["manager"], "club": r["club"],
+                         "league": r["league"], "risk": None}
+    # unique recent surnames too — Sky headlines say "Alonso willing to swap…"
+    _sn = {}
+    for _v in _cidx.values():
+        _last = _v["name"].strip().split()[-1].lower()
+        _sn.setdefault(_last, []).append(_v)
+    _amb = {}
+    for _last, _vs in _sn.items():
+        if len(_last) < 5 or _last in _cidx:
+            continue
+        if len(_vs) == 1:
+            _cidx[_last] = _vs[0]
+        else:
+            _amb[_last] = _vs
+    rumours_mod.COACH_INDEX = _cidx
+    rumours_mod.COACH_AMBIGUOUS = _amb
 
 # ---- comparable transfers (kNN over real past transfers, precomputed) ----
 _knn_meta = pd.read_csv("data/knn_transfers.csv", dtype={"player_id": "int32"})
