@@ -88,6 +88,11 @@ def api_latest_transfers():
         "face": f"/face/{int(r['player_id'])}",
     } for _, r in rows.iterrows()])
 rumours_mod.NAME_INDEX = rumours_mod._name_index(latest)
+if not coach_radar.empty:
+    rumours_mod.COACH_INDEX = {
+        rumours_mod._norm(r["manager"]): {"name": r["manager"], "club": r["club"],
+                                          "league": r["league"], "risk": int(r["p_depart"])}
+        for _, r in coach_radar.iterrows() if " " in r["manager"]}
 
 # ---- comparable transfers (kNN over real past transfers, precomputed) ----
 _knn_meta = pd.read_csv("data/knn_transfers.csv", dtype={"player_id": "int32"})

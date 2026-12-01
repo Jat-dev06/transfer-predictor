@@ -18,9 +18,12 @@ TTL = 600
 KEYWORDS = ["want", "target", "move", "deal", "interested", "bid", "offer",
             "signing", "keen", "talks", "loan", "fee", "agree", "transfer"]
 
+def _norm(s):
+    return str(s).encode("ascii", "ignore").decode("ascii").lower()
+
 def _name_index(df):
     idx = {}
-    norm = lambda s: s.encode("ascii", "ignore").decode("ascii").lower()
+    norm = _norm
     # full names
     for _, r in df.iterrows():
         idx[norm(r["name"])] = int(r["player_id"])
@@ -33,6 +36,17 @@ def _name_index(df):
             row = df[sur == surname].iloc[0]
             idx[norm_s] = int(row["player_id"])
     return idx
+
+# module-level coach index built by app.py from the Coach Radar
+COACH_INDEX = {}
+
+def _match_coaches(text, coach_index):
+    low = _norm(text)
+    hits = {}
+    for name, c in coach_index.items():
+        if " " in name and name in low and name not in hits:
+            hits[name] = c
+    return sorted(hits.values(), key=lambda c: -len(c["name"]))
 
 def _match_players(text, name_index, players_df):
     low = text.lower()
@@ -72,11 +86,13 @@ def fetch_rumours(players_df):
                 continue
             if not any(k in body.lower() for k in KEYWORDS):
                 continue
-            matched = _match_players(headline + " " + body, NAME_INDEX, players_df)
-            if not matched:
+            text = headline + " " + body
+            matched = _match_players(text, NAME_INDEX, players_df)
+            coaches = _match_coaches(text, COACH_INDEX)
+            if not matched and not coaches:
                 continue
             items.append({"headline": headline, "body": body.strip(), "time": tmap.get(headline, ""),
-                          "players": matched[:4]})
+                          "players": matched[:4], "coaches": coaches[:3]})
         _cache.update(t=time.time(), items=items[:12])
     except Exception as e:
         _cache["items"] = _cache.get("items") or []

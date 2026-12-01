@@ -316,6 +316,11 @@ async function loadRumours() {
             <span class="ava sm"><b>${p.name.trim()[0]}</b><img src="${p.face}" alt="" onerror="this.style.display='none'"></span>
             <span><span class="cn">${p.name}</span><br>
             ${p.prob != null ? `<span class="cv">model: ${p.prob}%${p.fee >= 0.2 ? ' · ' + fmtM(p.fee) : ''}</span>` : '<span class="cv">not in dataset</span>'}</span>
+          </span>`).join('')}${(it.coaches || []).map(c => `
+          <span class="chip" onclick="location.href='/coach/${encodeURIComponent(c.name)}'">
+            <span class="ava sm" style="background:color-mix(in srgb,var(--accent) 18%,transparent)"><b>${c.name.trim()[0]}</b></span>
+            <span><span class="cn">${c.name}</span><br>
+            <span class="cv">coach · ${c.risk}% departure risk · ${c.club}</span></span>
           </span>`).join('')}</div>
       </div>`;
     }).join('');
