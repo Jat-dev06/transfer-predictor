@@ -106,7 +106,7 @@ if not coach_radar.empty:
     # unique recent surnames too — Sky headlines say "Alonso willing to swap…"
     _sn = {}
     for _v in _cidx.values():
-        _last = _v["name"].strip().split()[-1].lower()
+        _last = rumours_mod._norm(_v["name"].strip().split()[-1])
         _sn.setdefault(_last, []).append(_v)
     _amb = {}
     for _last, _vs in _sn.items():

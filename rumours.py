@@ -5,11 +5,9 @@ Player matching: exact full names + unique long surnames from data/real_players.
 Cached in memory for 10 minutes.
 """
 import re
-import json
 import time
+import unicodedata
 import urllib.request
-import numpy as np
-import pandas as pd
 
 URL = "https://www.skysports.com/transfer-centre"
 _cache = {"t": 0, "items": []}
@@ -18,8 +16,52 @@ TTL = 600
 KEYWORDS = ["want", "target", "move", "deal", "interested", "bid", "offer",
             "signing", "keen", "talks", "loan", "fee", "agree", "transfer"]
 
+_CLUB_AFFIXES = {
+    "fc", "afc", "cf", "sc", "ac", "as", "ss", "sv", "tsg", "vfb", "vfl",
+    "fsv", "rb", "rc", "rcd", "ud", "sd", "cd", "ca", "fk", "nk", "hnk",
+    "sk", "bk", "if", "ik", "ff", "fcv", "ssc", "us", "ogc", "osc",
+}
+
+def _norm_ascii(s):
+    return unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode("ascii")
+
 def _norm(s):
-    return str(s).encode("ascii", "ignore").decode("ascii").lower()
+    return _norm_ascii(s).lower()
+
+def _club_aliases(club):
+    norm_c = _norm(club).strip()
+    if not norm_c:
+        return set()
+    aliases = {norm_c}
+    tokens = norm_c.split()
+    core = [t for t in tokens if t not in _CLUB_AFFIXES]
+    if core:
+        joined = " ".join(core)
+        if len(joined) >= 4:
+            aliases.add(joined)
+    return aliases
+
+def _has_word(phrase, low):
+    return phrase in low and bool(re.search(rf"(?<![\w-]){re.escape(phrase)}(?![\w-])", low))
+
+def _has_capitalized_word(word, norm_cased, norm_low):
+    if word not in norm_low:
+        return False
+    for m in re.finditer(rf"(?<![\w-]){re.escape(word)}(?![\w-])", norm_low):
+        if norm_cased[m.start()].isupper():
+            return True
+    return False
+
+def _mask_phrases(norm_cased, phrases):
+    masked = norm_cased
+    for p in sorted({ _norm(x) for x in phrases if x }, key=len, reverse=True):
+        masked = re.sub(
+            rf"(?<![\w-]){re.escape(p)}(?![\w-])",
+            lambda m: " " * len(m.group(0)),
+            masked,
+            flags=re.IGNORECASE,
+        )
+    return masked
 
 def _name_index(df):
     idx = {}
@@ -41,29 +83,49 @@ def _name_index(df):
 COACH_INDEX = {}
 COACH_AMBIGUOUS = {}   # surname -> [candidate entries] when several managers share it
 
-def _match_coaches(text, coach_index, ambiguous=None):
-    low = _norm(text)
-    hits = {}
+def _match_coaches(text, coach_index, ambiguous=None, matched_players=None):
+    norm_cased = _norm_ascii(text)
+    low = norm_cased.lower()
+    hits = {}  # keyed by canonical manager name to avoid duplicates
+
+    # 1. Full coach names ("First Last")
+    for name, c in sorted(coach_index.items(), key=lambda kv: -len(kv[0])):
+        if " " in name and c["name"] not in hits and _has_word(name, low):
+            hits[c["name"]] = c
+
+    # Mask matched player full names and matched coach full names before surname matching
+    masked_phrases = [p["name"] for p in (matched_players or [])] + [c["name"] for c in hits.values()]
+    masked_cased = _mask_phrases(norm_cased, masked_phrases)
+    masked_low = masked_cased.lower()
+
+    # 2. Unique surnames (single-word keys in coach_index)
     for name, c in coach_index.items():
-        if " " in name and name in low and name not in hits:
-            hits[name] = c
+        if " " in name or c["name"] in hits:
+            continue
+        if _has_capitalized_word(name, masked_cased, masked_low):
+            hits[c["name"]] = c
+
+    # 3. Ambiguous surnames resolved via club context
     if ambiguous:
         for surname, cands in ambiguous.items():
-            if surname in hits or surname not in low:
+            if not _has_capitalized_word(surname, masked_cased, masked_low):
                 continue
-            with_club = [c for c in cands if _norm(c["club"]) in low]
+            with_club = [
+                c for c in cands
+                if c["name"] not in hits and any(_has_word(alias, low) for alias in _club_aliases(c.get("club", "")))
+            ]
             if len(with_club) == 1:   # club context resolves it — otherwise stay silent
-                hits[surname] = with_club[0]
+                hits[with_club[0]["name"]] = with_club[0]
+
     return sorted(hits.values(), key=lambda c: -len(c["name"]))
 
 def _match_players(text, name_index, players_df):
-    low = text.lower()
+    low = _norm(text)
     hits = {}
     for name, pid in name_index.items():
         if " " not in name:  # full names only — surname-only matches cause false positives
             continue
-        pos = low.find(name)
-        if pos >= 0:
+        if _has_word(name, low):
             hits[pid] = name
     out = []
     df_idx = players_df.set_index("player_id")
@@ -96,7 +158,7 @@ def fetch_rumours(players_df):
                 continue
             text = headline + " " + body
             matched = _match_players(text, NAME_INDEX, players_df)
-            coaches = _match_coaches(text, COACH_INDEX, COACH_AMBIGUOUS)
+            coaches = _match_coaches(text, COACH_INDEX, COACH_AMBIGUOUS, matched_players=matched)
             if not matched and not coaches:
                 continue
             items.append({"headline": headline, "body": body.strip(), "time": tmap.get(headline, ""),

@@ -30,7 +30,7 @@ def prep(df):
     X["height_cm"] = df["height_cm"].astype(float)
     X = X[FEATURES]
     for c in CATS:
-        X[c] = X[c].astype("category")
+        X[c] = X[c].astype(object).astype("category")
     return X
 
 def main():
