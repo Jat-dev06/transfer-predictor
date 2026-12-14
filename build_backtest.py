@@ -13,9 +13,8 @@ import json
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.model_selection import cross_val_predict
-from train_real_model import prep
+from sklearn.model_selection import GroupKFold, cross_val_predict
+from train_real_model import prep, make_classifier
 
 SHOWCASE = [  # (name, season = last season BEFORE the real move)
     ("Jude Bellingham", 2022), ("Declan Rice", 2022), ("Erling Haaland", 2021),
@@ -32,10 +31,9 @@ def main():
     df = pd.read_csv("data/real_players.csv")
     df = df[df["season"] <= 2024].reset_index(drop=True)
     X = prep(df)
-    print("Cross-validating on", len(df), "player-seasons (this takes a few minutes)...")
-    clf = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.08,
-                                         class_weight={0: 1, 1: 2}, random_state=42)
-    p = cross_val_predict(clf, X, df["transferred"], cv=4, method="predict_proba")[:, 1]
+    print("Cross-validating on", len(df), "player-seasons...")
+    gkf = GroupKFold(n_splits=4)
+    p = cross_val_predict(make_classifier(), X, df["transferred"], cv=gkf, groups=df["player_id"], method="predict_proba")[:, 1]
     df["p"] = p
 
     # calibration: predicted-probability deciles vs actual rate

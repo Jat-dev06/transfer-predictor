@@ -1,1 +1,1 @@
-{"roc_auc": 0.652, "pr_auc": 0.163, "brier": 0.178, "fee_mae": 3.8, "fee_r2": 0.781, "n_rows": 56204, "n_transfers": 5330}
+{"roc_auc": 0.806, "pr_auc": 0.315, "brier": 0.075, "fee_mae": 3.6, "fee_r2": 0.806, "n_rows": 56204, "n_transfers": 5330}

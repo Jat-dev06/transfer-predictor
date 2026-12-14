@@ -386,3 +386,39 @@ th{color:var(--muted);font-weight:700;border-bottom-width:2px;border-bottom-colo
 .wsep{opacity:.4}
 .wtime{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
 @media(max-width:640px){.tb-note{display:none}}
+
+/* ================= wow pack: crests, hero, font ================= */
+.crest{width:22px;height:22px;object-fit:contain;vertical-align:-6px;border-radius:5px;flex-shrink:0}
+.crest.lg{width:30px;height:30px;vertical-align:-9px}
+.crest-fb{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+  border-radius:6px;background:linear-gradient(135deg,#4c8dff,#0ea47e);color:#fff;font-size:.62rem;font-weight:800}
+.lt-main i,.simlist div,.dchip{display:inline-flex;align-items:center;gap:6px}
+
+/* display font */
+:root{--font-display:'Sora','Segoe UI',system-ui,sans-serif}
+h1,h2,h3,.brandname,.metric .v,.big{font-family:var(--font-display)}
+
+/* aurora hero backdrop — static layered glows, no animation loops */
+body::before{content:'';position:fixed;top:-220px;left:50%;transform:translateX(-50%);
+  width:1100px;height:560px;pointer-events:none;z-index:-1;opacity:.5;filter:blur(60px);
+  background:radial-gradient(340px 260px at 30% 40%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),
+             radial-gradient(420px 300px at 62% 30%,color-mix(in srgb,#4c8dff 20%,transparent),transparent 70%),
+             radial-gradient(300px 240px at 48% 65%,color-mix(in srgb,#d29922 12%,transparent),transparent 70%)}
+:root[data-theme="dark"] body::before{opacity:.42}
+
+/* giant hero number in a gauge ring */
+#predCard{position:relative;overflow:hidden}
+#predCard::before{content:'';position:absolute;top:-90px;right:-70px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%);pointer-events:none}
+.gauge{display:flex;gap:26px;align-items:center}
+.gauge .ringwrap{position:relative;width:118px;height:118px;flex-shrink:0}
+.gauge .ringwrap svg{width:118px;height:118px;transform:rotate(-90deg)}
+.gauge .ringwrap .track{stroke:var(--border);fill:none;stroke-width:9}
+.gauge .ringwrap .fill{stroke:var(--accent);fill:none;stroke-width:9;stroke-linecap:round;
+  transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.gauge .ringwrap .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:1.9rem;font-weight:800;letter-spacing:-.03em}
+.gauge .num2 .big{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;
+  background:linear-gradient(120deg,var(--text),color-mix(in srgb,var(--accent) 75%,var(--text)));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gauge .lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}

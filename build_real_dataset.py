@@ -61,6 +61,7 @@ perf = g.agg(
     first_app=("date", "min"),
     last_app=("date", "max"),
     club_id=("player_club_id", lambda s: s.mode().iat[0]),
+    n_clubs_season=("player_club_id", "nunique"),
     league=("competition_id", lambda s: s.mode().iat[0]),
 ).reset_index()
 
@@ -80,10 +81,15 @@ perf["gaps_over_21d"] = perf.set_index(["player_id", "season"]).index.map(
     lambda k: gap_stats[k][1]).values
 del apps
 
-# ---------------------------------------------------------------- club games
-print("Loading games for availability...")
+# ---------------------------------------------------------------- club games & context
+print("Loading games for availability & club context...")
 games = pd.read_csv(f"{RAW}/games.csv",
-                    usecols=["season", "home_club_id", "away_club_id", "competition_type"])
+                    usecols=["season", "date", "home_club_id", "away_club_id",
+                             "home_club_goals", "away_club_goals",
+                             "home_club_position", "away_club_position",
+                             "home_club_manager_name", "away_club_manager_name",
+                             "competition_type"],
+                    parse_dates=["date"])
 games = games[games["competition_type"] != "national_team_competition"]
 home = games.groupby(["season", "home_club_id"]).size().reset_index(name="n")
 away = games.groupby(["season", "away_club_id"]).size().reset_index(name="n")
@@ -92,10 +98,35 @@ away.columns = ["season", "club_id", "n"]
 club_games = pd.concat([home, away], ignore_index=True)
 club_games = club_games.groupby(["season", "club_id"], as_index=False)["n"].sum()
 club_games.columns = ["season", "club_id", "club_games"]
-perf = perf.merge(club_games, left_on=["season", "club_id"], right_on=["season", "club_id"], how="left")
-perf = perf.drop(columns="club_id")
+
+scored = games.dropna(subset=["home_club_goals", "away_club_goals"])
+hg = pd.DataFrame({
+    "season": scored["season"], "club_id": scored["home_club_id"], "date": scored["date"],
+    "gf": scored["home_club_goals"], "ga": scored["away_club_goals"],
+    "pos": scored["home_club_position"], "mgr": scored["home_club_manager_name"],
+})
+ag = pd.DataFrame({
+    "season": scored["season"], "club_id": scored["away_club_id"], "date": scored["date"],
+    "gf": scored["away_club_goals"], "ga": scored["home_club_goals"],
+    "pos": scored["away_club_position"], "mgr": scored["away_club_manager_name"],
+})
+cg = pd.concat([hg, ag], ignore_index=True).sort_values("date")
+cg["pts"] = np.where(cg["gf"] > cg["ga"], 3, np.where(cg["gf"] == cg["ga"], 1, 0))
+cg["gd"] = cg["gf"] - cg["ga"]
+club_ctx = cg.groupby(["season", "club_id"], as_index=False).agg(
+    club_ppg=("pts", "mean"),
+    club_gd_pg=("gd", "mean"),
+    club_mgrs=("mgr", lambda s: max(0, s.dropna().nunique() - 1)),
+    club_table_pos=("pos", "last"),
+)
+del games, scored, hg, ag, cg
+
+perf = perf.merge(club_games, on=["season", "club_id"], how="left")
+perf = perf.merge(club_ctx, on=["season", "club_id"], how="left")
 perf["club_games"] = perf["club_games"].fillna(20).clip(15, 70)
 perf["availability"] = (perf["apps"] / perf["club_games"]).clip(0, 1.15).round(3)
+perf["club_ppg"] = perf["club_ppg"].round(3)
+perf["club_gd_pg"] = perf["club_gd_pg"].round(3)
 perf = perf.merge(_int, on=["player_id", "season"], how="left")
 perf = perf.merge(_euro, on=["player_id", "season"], how="left")
 perf["int_apps"] = perf["int_apps"].fillna(0).astype(int)
@@ -117,11 +148,12 @@ mv_now = value_asof(pd.Timestamp("2030-01-01"))  # last known valuation
 for y in range(2012, 2027):
     end = pd.Timestamp(f"{y+1}-06-30")
     yr = end.year
-    perf.loc[perf["season"] == yr - 1, "mv_eur"] = perf.loc[perf["season"] == yr - 1, "player_id"].map(value_asof(end))
-    past = value_asof(end - pd.Timedelta(days=365))
     key = perf["season"] == yr - 1
-    perf.loc[key, "mv_prev_eur"] = perf.loc[key, "player_id"].map(past)
+    perf.loc[key, "mv_eur"] = perf.loc[key, "player_id"].map(value_asof(end))
+    perf.loc[key, "mv_prev_eur"] = perf.loc[key, "player_id"].map(value_asof(end - pd.Timedelta(days=365)))
+    perf.loc[key, "mv_6m_eur"] = perf.loc[key, "player_id"].map(value_asof(pd.Timestamp(f"{yr}-01-01")))
 perf["mv_trend_12m"] = np.log1p(perf["mv_eur"]) - np.log1p(perf["mv_prev_eur"])
+perf["mv_trend_6m"] = np.log1p(perf["mv_eur"]) - np.log1p(perf["mv_6m_eur"])
 
 # ---------------------------------------------------------------- transfers
 print("Loading transfers...")
@@ -163,16 +195,55 @@ TOP = {"GB1": "Premier League", "ES1": "La Liga", "IT1": "Serie A", "L1": "Bunde
 perf["league"] = perf["league"].astype(str).map(TOP).fillna("Other")
 perf["goals_per90"] = (perf["goals"] / perf["minutes"] * 90).round(3)
 perf["assists_per90"] = (perf["assists"] / perf["minutes"] * 90).round(3)
+perf["mins_per_app"] = (perf["minutes"] / perf["apps"]).round(1)
+perf["cards_per90"] = ((perf["cards"] + 2 * perf["reds"]) / perf["minutes"] * 90).round(3)
 
-# ---------------------------------------------------------------- filter + save
+# ---------------------------------------------------------------- filter + trajectory + save
 df = perf[(perf["apps"] >= 10) & (perf["minutes"] >= 450) &
           (perf["season"].between(2013, 2025)) & perf["mv_eur"].notna() &
-          perf["position"].notna()].copy()
+          perf["position"].notna()].sort_values(["player_id", "season"]).reset_index(drop=True)
+
+_lmv = np.log1p(df["mv_eur"])
+df["_lmv"] = _lmv
+df["mv_vs_club"] = (_lmv - df.groupby(["season", "club_id"])["_lmv"].transform("median")).round(4)
+df["mv_vs_league"] = (_lmv - df.groupby(["season", "league"])["_lmv"].transform("median")).round(4)
+
+# club tenure & trajectory strictly from prior/current seasons (no future leakage)
+_streak = np.ones(len(df), dtype=int)
+_prev_pid = _prev_club = _prev_s = None
+_cur = 1
+for _i, (_pid, _cid, _s) in enumerate(zip(df["player_id"], df["club_id"], df["season"])):
+    _cur = _cur + 1 if (_pid == _prev_pid and _cid == _prev_club and _s == _prev_s + 1) else 1
+    _streak[_i] = _cur
+    _prev_pid, _prev_club, _prev_s = _pid, _cid, _s
+df["club_tenure_seasons"] = _streak
+df["changed_club_prev"] = ((df["player_id"] == df["player_id"].shift(1)) &
+                           (df["club_id"] != df["club_id"].shift(1))).astype(int)
+
+_gpid = df.groupby("player_id")
+df["prev_transferred"] = _gpid["transferred"].shift(1).fillna(0).astype(int)
+df["minutes_delta"] = df["minutes"] - _gpid["minutes"].shift(1)
+df["avail_delta"] = (df["availability"] - _gpid["availability"].shift(1)).round(3)
+df["mv_peak_diff"] = (_lmv - _gpid["_lmv"].cummax()).round(4)
+df["seasons_seen"] = _gpid.cumcount() + 1
+
+# Bayesian-smoothed club outgoing paid-transfer rate from strictly prior seasons (< t)
+_cs = df.groupby(["club_id", "season"], as_index=False).agg(n=("transferred", "size"), m=("transferred", "sum"))
+_cs = _cs.sort_values(["club_id", "season"])
+_cs["cum_n"] = _cs.groupby("club_id")["n"].cumsum() - _cs["n"]
+_cs["cum_m"] = _cs.groupby("club_id")["m"].cumsum() - _cs["m"]
+_cs["club_sell_rate_prev"] = ((_cs["cum_m"] + 2.0) / (_cs["cum_n"] + 20.0)).round(4)
+df = df.merge(_cs[["club_id", "season", "club_sell_rate_prev"]], on=["club_id", "season"], how="left")
+
 df = df[["player_id", "name", "season", "position", "sub_position", "foot", "height_in_cm",
          "age", "league", "apps", "minutes", "goals", "assists", "goals_per90", "assists_per90",
-         "cards", "reds", "longest_gap_days", "gaps_over_21d", "availability",
+         "mins_per_app", "cards", "reds", "cards_per90", "longest_gap_days", "gaps_over_21d", "availability",
          "int_apps", "int_goals", "euro_apps",
-         "mv_eur", "mv_trend_12m", "transferred", "fee_millions"]]
+         "n_clubs_season", "club_tenure_seasons", "changed_club_prev",
+         "prev_transferred", "minutes_delta", "avail_delta", "mv_peak_diff", "seasons_seen",
+         "club_ppg", "club_gd_pg", "club_mgrs", "club_table_pos", "club_sell_rate_prev",
+         "mv_eur", "mv_trend_12m", "mv_trend_6m", "mv_vs_club", "mv_vs_league",
+         "transferred", "fee_millions"]]
 df = df.rename(columns={"height_in_cm": "height_cm", "mv_eur": "market_value_eur"})
 df.to_csv("data/real_players.csv", index=False)
 

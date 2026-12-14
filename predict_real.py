@@ -12,22 +12,9 @@ import sys
 import numpy as np
 import pandas as pd
 import joblib
-
-def prep_row(row, features, cats):
-    base = [f for f in features if f not in ("log_mv", "season", "height_cm")]
-    X = pd.DataFrame([{f: row[f] for f in base}])
-    X["log_mv"] = np.log1p(row["market_value_eur"])
-    X["season"] = float(row["season"])
-    X["height_cm"] = float(row["height_cm"])
-    X = X[features]
-    for c in cats:
-        X[c] = pd.Categorical([row[c]], categories=clf_cache[c])
-    return X
-
-clf_cache = {}
+from train_real_model import prep
 
 def main():
-    global clf_cache
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
     ap.add_argument("--season", type=int, default=None, help="player-season to use (default: latest)")
@@ -60,8 +47,7 @@ def main():
 
     clf = joblib.load("model/real_transfer_classifier.joblib")
     reg = joblib.load("model/real_fee_regressor.joblib")
-    clf_cache = {c: list(pd.read_csv("data/real_players.csv", usecols=[c])[c].dropna().unique()) for c in clf["cats"]}
-    X = prep_row(player, clf["features"], clf["cats"])
+    X = prep(pd.DataFrame([player]))
 
     prob = float(clf["model"].predict_proba(X)[0, 1])
     fee = float(np.expm1(reg["model"].predict(X)[0]))

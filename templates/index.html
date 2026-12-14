@@ -14,6 +14,7 @@
 <meta name="twitter:image" content="https://transfer-predictor-teea.onrender.com/assets/og.png">
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <link rel="stylesheet" href="/static/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="topbar">
@@ -98,8 +99,14 @@
           </div>
         </div>
         <div class="gauge">
-          <div class="num"><div class="big" id="pProb"></div><div class="lbl">transfer chance</div></div>
-          <div class="num"><div class="big" id="pFee"></div><div class="lbl">expected fee</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px">
+            <div class="ringwrap">
+              <svg viewBox="0 0 118 118"><circle class="track" cx="59" cy="59" r="50"/><circle class="fill" id="pRing" cx="59" cy="59" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
+              <div class="big" id="pProb"></div>
+            </div>
+            <div class="lbl">transfer chance</div>
+          </div>
+          <div class="num2"><div class="big" id="pFee"></div><div class="lbl">expected fee</div></div>
         </div>
       </div>
       <div class="bar"><i id="pBar"></i></div>
@@ -175,6 +182,7 @@
 </footer>
 
 <script src="/static/animate.js"></script>
+<script src="/static/crests.js"></script>
 <script>
 const fmtM = v => 'EUR ' + v.toFixed(1) + 'M';
 const $ = id => document.getElementById(id);
@@ -221,7 +229,11 @@ async function loadPlayer(pid, season) {
   const pct = Math.round(r.prob * 100);
   const el = $('pProb');
   el.textContent = pct + '%';
-  el.style.color = pct >= 60 ? 'var(--red)' : pct >= 30 ? 'var(--amber)' : 'var(--green)';
+  const ring = $('pRing');
+  const col = pct >= 60 ? 'var(--red)' : pct >= 30 ? 'var(--amber)' : 'var(--green)';
+  el.style.color = col;
+  ring.style.stroke = col;
+  ring.style.strokeDashoffset = (314.16 * (1 - pct / 100)).toFixed(2);
   $('pFee').textContent = r.fee >= 0.2 ? fmtM(r.fee) : '—';
   if (window.__animateCount) { __animateCount(el, 700); __animateCount($('pFee'), 800); }
   $('pBar').style.width = pct + '%';
@@ -239,9 +251,9 @@ async function loadPlayer(pid, season) {
   }).join('');
   document.getElementById('pDest').style.display = (r.destinations && r.destinations.length) ? '' : 'none';
   $('pDestChips').innerHTML = (r.destinations || []).map(d =>
-    `<span class="dchip">${d.club} <b>×${d.n}</b></span>`).join('');
+    `<span class="dchip">${crest(d.club)}${d.club} <b>×${d.n}</b></span>`).join('');
   $('pSims').innerHTML = (r.similar || []).map(x =>
-    `<div>${x.name} (${x.season}) → <b>${x.club}</b> · EUR ${x.fee.toFixed(1)}M</div>`).join('');
+    `<div>${x.name} (${x.season}) → ${crest(x.club)}<b>${x.club}</b> · EUR ${x.fee.toFixed(1)}M</div>`).join('');
   const trend = r.mv_trend >= 0 ? '+' : '';
   $('pStats').innerHTML = [
     ['Apps', r.apps], ['Minutes', r.minutes], ['Goals', r.goals], ['Assists', r.assists],
@@ -264,7 +276,7 @@ async function loadLatest() {
         : '<span class="ltv na">not in model</span>';
       return `<div class="lt-row" onclick="location.href='/player/${r.pid}'">
         <span class="ava sm"><b>${(r.name || '?').trim()[0]}</b><img src="${r.face}" alt="" onerror="this.style.display='none'"></span>
-        <span class="lt-main"><b>${r.name}</b><i>${r.from} <em>➜</em> ${r.to}</i></span>
+        <span class="lt-main"><b>${r.name}</b><i>${crest(r.from)}${r.from} <em>➜</em> ${crest(r.to, 'lg')}${r.to}</i></span>
         <span class="lt-fee">${r.fee >= 1 ? fmtM(r.fee) : 'EUR ' + r.fee.toFixed(1) + 'M'}</span>
         <span class="lt-when">${when}</span>
         ${verdict}

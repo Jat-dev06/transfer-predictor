@@ -42,6 +42,60 @@ def face(pid):
             abort(404)
     return send_file(path, mimetype="image/jpeg", max_age=86400)
 
+
+# ---- club crests: TheSportsDB badge search, cached on disk, SVG initials fallback ----
+CRESTS = Path("data/crests"); CRESTS.mkdir(parents=True, exist_ok=True)
+
+def _crest_fallback(name: str) -> bytes:
+    """Deterministic initials badge SVG so the UI never shows a broken image."""
+    import hashlib
+    initials = "".join(w[0] for w in name.split()[:2]).upper() or "?"
+    h = int(hashlib.md5(name.encode()).hexdigest()[:6], 16)
+    c1, c2 = f"#{h % 256:02x}{(h >> 3) % 256:02x}{(h >> 6) % 256:02x}", f"#{(h >> 9) % 256:02x}{(h >> 12) % 256:02x}{h % 173:02x}"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+            f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient></defs>'
+            f'<rect width="64" height="64" rx="14" fill="url(#g)"/>'
+            f'<text x="32" y="41" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" '
+            f'fill="#fff" text-anchor="middle">{initials}</text></svg>').encode()
+
+@app.route("/api/crest")
+def crest():
+    name = (request.args.get("name") or "").strip()
+    if not name:
+        abort(404)
+    import hashlib, re, urllib.parse
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:60]
+    for ext, mime in (("png", "image/png"), ("svg", "image/svg+xml")):
+        path = CRESTS / f"{slug}.{ext}"
+        if path.exists():
+            return send_file(path, mimetype=mime, max_age=604800)
+    try:
+        q = urllib.parse.quote(name)
+        req = urllib.request.Request(
+            "https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=" + q,
+            headers={"User-Agent": "Mozilla/5.0"})
+        teams = json.loads(urllib.request.urlopen(req, timeout=10).read()).get("teams") or []
+        # prefer soccer teams whose name contains the query
+        scored = [t for t in teams if t.get("strBadge") or t.get("strTeamBadge")]
+        picked = None
+        for t in scored:
+            if t.get("strSport") == "Soccer" and name.lower() in (t.get("strTeam") or "").lower():
+                picked = t; break
+        if not picked and scored:
+            picked = next((t for t in scored if t.get("strSport") == "Soccer"), scored[0])
+        if picked:
+            badge_url = picked.get("strBadge") or picked.get("strTeamBadge")
+            badge = urllib.request.urlopen(urllib.request.Request(
+                badge_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=10).read()
+            (CRESTS / f"{slug}.png").write_bytes(badge)
+            return send_file(CRESTS / f"{slug}.png", mimetype="image/png", max_age=604800)
+    except Exception:
+        pass
+    fallback = _crest_fallback(name)
+    (CRESTS / f"{slug}.svg").write_bytes(fallback)
+    return send_file(CRESTS / f"{slug}.svg", mimetype="image/svg+xml", max_age=604800)
+
 clf_pack = joblib.load("model/real_transfer_classifier.joblib")
 reg_pack = joblib.load("model/real_fee_regressor.joblib")
 metrics = json.loads(Path("model/real_metrics.json").read_text())
@@ -130,7 +184,7 @@ def comparable_transfers(row):
     for c in CATS:
         xr[c] = xr[c].cat.codes
     xr = xr[FEATURES].astype("float64").values
-    xr = (xr - _knn_mean) / _knn_scale
+    xr = np.nan_to_num((xr - _knn_mean) / _knn_scale, nan=0.0)
     d = ((Xk - xr) ** 2).sum(axis=1)
     idx = np.argsort(d)[:6]
     nb = _knn_meta.iloc[idx]
@@ -145,6 +199,7 @@ def comparable_transfers(row):
 # ---- "why?" explanation: one-feature-at-a-time ablation vs dataset median ----
 _WHY = [  # (raw column in df, human label)
     ("market_value_eur", "Market value"),
+    ("mv_vs_club", "Value vs teammates"),
     ("mv_trend_12m", "Value momentum"),
     ("age", "Age"),
     ("minutes", "Playing time"),
@@ -152,6 +207,9 @@ _WHY = [  # (raw column in df, human label)
     ("assists_per90", "Creativity"),
     ("availability", "Availability"),
     ("longest_gap_days", "Injury gap"),
+    ("club_tenure_seasons", "Club tenure"),
+    ("club_ppg", "Club form"),
+    ("club_sell_rate_prev", "Selling club profile"),
     ("int_apps", "Int'l pedigree"),
 ]
 _medians = {col: float(df[col].median()) for col, _ in _WHY}

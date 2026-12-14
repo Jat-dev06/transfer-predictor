@@ -9,6 +9,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <link rel="stylesheet" href="/static/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 .pp-head{display:flex;gap:20px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
@@ -111,7 +112,7 @@
       <h3 class="sec">Transfer history</h3>
       <div class="pp-timeline">
         {% for t in payload.transfers %}
-        <div class="pp-t"><span class="d">{{ t.date }}</span><span><b>{{ t.from }}</b> ➜ <b>{{ t.to }}</b></span><span class="fee">EUR {{ "%.1f"|format(t.fee) }}M</span></div>
+        <div class="pp-t"><span class="d">{{ t.date }}</span><span style="display:inline-flex;align-items:center;gap:6px"><img class="crest" src="/api/crest?name={{ t.from|urlencode }}" alt="" onerror="this.style.display='none'"><b>{{ t.from }}</b> <em>➜</em> <img class="crest lg" src="/api/crest?name={{ t.to|urlencode }}" alt="" onerror="this.style.display='none'"><b>{{ t.to }}</b></span><span class="fee">EUR {{ "%.1f"|format(t.fee) }}M</span></div>
         {% else %}
         <div class="nbody">No paid transfers recorded in the dataset window.</div>
         {% endfor %}
@@ -163,6 +164,7 @@
 
 <script src="/static/countdown.js"></script>
 <script src="/static/animate.js"></script>
+<script src="/static/crests.js"></script>
 <script>
 const fmtM = v => 'EUR ' + v.toFixed(1) + 'M';
 const $ = id => document.getElementById(id);

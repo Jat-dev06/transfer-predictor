@@ -27,9 +27,9 @@ moved = df[df["transferred"] == 1].merge(_dest, on=["player_id", "season"], how=
 Xk = prep(moved)
 for c in CATS:
     Xk[c] = Xk[c].cat.codes
-Xk = Xk.astype("float64")
+Xk = Xk.astype("float64").fillna(Xk.median(numeric_only=True)).fillna(0.0)
 scaler = StandardScaler().fit(Xk)
-Xs = scaler.transform(Xk).astype("float32")
+Xs = np.nan_to_num(scaler.transform(Xk), nan=0.0).astype("float32")
 
 moved[["player_id", "name", "season", "to_club_name", "fee_millions"]].to_csv("data/knn_transfers.csv", index=False)
 np.savez_compressed("data/knn_matrix.npz", X=Xs, mean=scaler.mean_.astype("float32"),
