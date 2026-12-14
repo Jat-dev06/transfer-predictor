@@ -422,3 +422,27 @@ body::before{content:'';position:fixed;top:-220px;left:50%;transform:translateX(
   background:linear-gradient(120deg,var(--text),color-mix(in srgb,var(--accent) 75%,var(--text)));
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .gauge .lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+
+/* ================= wow pack 2 ================= */
+/* glass sticky header */
+.mainnav{background:color-mix(in srgb,var(--nav) 82%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* position chips */
+.poschip{display:inline-flex;align-items:center;justify-content:center;padding:1px 7px;border-radius:7px;
+  font-size:.62rem;font-weight:800;letter-spacing:.05em;vertical-align:1px;
+  background:color-mix(in srgb,var(--pc) 18%,transparent);color:var(--pc);
+  border:1px solid color-mix(in srgb,var(--pc) 30%,transparent)}
+.poschip.gk{--pc:#9d6bff}.poschip.def{--pc:#4c8dff}.poschip.mid{--pc:#d29922}.poschip.fw{--pc:#e5484d}
+
+/* league pills */
+.lgpill{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;color:var(--muted);white-space:nowrap}
+.lgpill i{width:8px;height:8px;border-radius:3px;flex-shrink:0;transform:rotate(45deg);
+  background:hsl(var(--h) 70% 55%);box-shadow:0 0 6px hsl(var(--h) 70% 55% / .5)}
+
+/* skeleton loading blocks (static, no infinite shimmer) */
+.skel{display:flex;flex-direction:column;gap:10px;padding:6px 0}
+.skel span{height:44px;border-radius:10px;background:linear-gradient(90deg,var(--panel2),var(--hover),var(--panel2))}
+
+/* chart canvas breathing room */
+canvas{border-radius:12px}

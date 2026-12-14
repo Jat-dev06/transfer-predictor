@@ -167,7 +167,7 @@ async function scout(club) {
         <span class="ava sm"><b>${(x.name || '?').trim()[0]}</b><img src="${x.face}" alt="" onerror="this.style.display='none'"></span>
         <div style="min-width:0">
           <div class="nm">${x.name}</div>
-          <div class="mt">${x.position} · ${x.league} · age ${x.age.toFixed(1)} · ${fmtM(x.mv/1e6)}</div>
+          <div class="mt">${posChip(x.position)} ${leaguePill(x.league)} · age ${x.age.toFixed(1)} · ${fmtM(x.mv/1e6)}</div>
         </div>
       </div>
       <div class="odds" style="color:var(--${x.prob >= 50 ? 'green' : x.prob >= 30 ? 'amber' : 'red'})">${x.prob}%

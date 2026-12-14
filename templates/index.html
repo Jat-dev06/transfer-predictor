@@ -80,12 +80,12 @@
 
     <div class="card" id="radar">
     <h3 class="sec">Live transfer radar — top risks right now <span style="font-size:.72rem;color:var(--muted);font-weight:400">(auto-refreshes every 60s)</span></h3>
-    <div class="radar-rows" id="radarRows"><div class="rmeta">Scanning {{ metrics.n_rows|default("56,204") }} player-seasons…</div></div>
+    <div class="radar-rows" id="radarRows"><div class="skel"><span></span><span></span><span></span></div></div>
   </div>
 
   <div class="card" id="moves">
     <h3 class="sec">Latest completed moves — real transfers from the current window</h3>
-    <div class="lt-rows" id="ltRows"><div class="rmeta">Loading…</div></div>
+    <div class="lt-rows" id="ltRows"><div class="skel"><span></span><span></span><span></span></div></div>
   </div>
 
   <div id="predCard" class="card hidden">
@@ -293,7 +293,7 @@ async function loadRadar() {
     el.innerHTML = rows.map(r => `
       <div class="radar-row" onclick='loadPlayer(${r.player_id}, ${r.season})'>
         <span class="ava sm"><b>${r.name.trim()[0]}</b><img src="/face/${r.pid}" alt="" onerror="this.style.display='none'"></span>
-        <span class="rn">${r.name}<i class="rl">${r.league} · ${r.position} · age ${r.age.toFixed(1)}</i></span>
+        <span class="rn">${r.name}<i class="rl">${leaguePill(r.league)} ${posChip(r.position)} <em>age ${r.age.toFixed(1)}</em></i></span>
         <span class="rbar"><i style="width:0%" data-w="${r.prob}"></i></span>
         <span class="rp">${r.prob}%</span>
         <span class="rf">${fmtM(r.fee)}</span>
@@ -359,22 +359,24 @@ function initCharts() {
   const grid = {color: tc.grid}, ticks = {color: tc.text};
   Chart.defaults.color = tc.text; Chart.defaults.borderColor = tc.grid;
 
+const TC = chartTheme();
 new Chart($('ageChart'), {type: 'line', data: {
   labels: {{ chart.age_bins|tojson }},
   datasets: [{label: '% transferred next window', data: {{ chart.age|tojson }},
-    borderColor: '#0e8a72', backgroundColor: 'rgba(14,138,114,.15)', fill: true, tension: .3}]
+    borderColor: TC.accent, borderWidth: 2.5, pointRadius: 3, pointBackgroundColor: TC.accent,
+    backgroundColor: (c) => gradFill(c, TC.accent), fill: true, tension: .35}]
 }, options: {plugins: {legend: {display: false}}, scales: {x: {grid}, y: {grid, ticks, beginAtZero: true}}}});
 
 const lg = {{ chart.by_league|tojson }};
 new Chart($('leagueChart'), {type: 'bar', data: {
-  labels: Object.keys(lg), datasets: [{data: Object.values(lg), backgroundColor: '#0e8a72'}]
+  labels: Object.keys(lg), datasets: [{data: Object.values(lg), ...chartBarStyle(TC.accent)}]
 }, options: {indexAxis: 'y', plugins: {legend: {display: false}},
   scales: {x: {grid, ticks, beginAtZero: true}, y: {grid: {display: false}}}}});
 
 const imps = {{ importance|tojson }};
 const top = Object.entries(imps).slice(0, 10);
 new Chart($('impChart'), {type: 'bar', data: {
-  labels: top.map(e => e[0]), datasets: [{data: top.map(e => e[1]), backgroundColor: '#d29922'}]
+  labels: top.map(e => e[0]), datasets: [{data: top.map(e => e[1]), ...chartBarStyle(TC.amber)}]
 }, options: {indexAxis: 'y', plugins: {legend: {display: false}},
   scales: {x: {grid, ticks: {...ticks, maxDecimals: 3}}, y: {grid: {display: false}}}}});
 
@@ -383,7 +385,7 @@ const bins = {}, edges = Array.from({length: 13}, (_, i) => i * 10);
 fees.forEach(f => { const b = Math.min(11, Math.floor(f / 10)); bins[b] = (bins[b] || 0) + 1; });
 new Chart($('feeChart'), {type: 'bar', data: {
   labels: edges.slice(0, 12).map(e => `${e}–${e+10}`),
-  datasets: [{label: 'transfers', data: edges.slice(0, 12).map((_, i) => bins[i] || 0), backgroundColor: '#cf222e'}]
+  datasets: [{label: 'transfers', data: edges.slice(0, 12).map((_, i) => bins[i] || 0), ...chartBarStyle(TC.red)}]
 }, options: {plugins: {legend: {display: false}}, scales: {x: {grid}, y: {grid, ticks, beginAtZero: true}}}});
 }
 const ICONS = {
@@ -404,6 +406,7 @@ themeBtn.onclick = () => {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/static/charts.js"></script>
 <script>
 if (typeof Chart !== 'undefined') initCharts();
 else window.addEventListener('load', initCharts);

@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="/static/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/static/charts.js"></script>
 <style>
 .cmp-picks{display:grid;grid-template-columns:1fr 48px 1fr;gap:14px;align-items:center;margin-bottom:22px}
 @media(max-width:640px){.cmp-picks{grid-template-columns:1fr}}
@@ -225,8 +226,10 @@ function renderRadar() {
     data: {
       labels: data.axes,
       datasets: [
-        {label: data.a.name, data: data.a.axes, borderColor: '#0e8a72', backgroundColor: 'rgba(14,138,114,.18)'},
-        {label: data.b.name, data: data.b.axes, borderColor: '#4c8dff', backgroundColor: 'rgba(76,141,255,.18)'}
+        {label: data.a.name, data: data.a.axes, borderColor: chartTheme().accent, borderWidth: 2.5,
+         pointBackgroundColor: chartTheme().accent, pointRadius: 3, backgroundColor: (c) => gradFill(c, chartTheme().accent, .25)},
+        {label: data.b.name, data: data.b.axes, borderColor: chartTheme().blue, borderWidth: 2.5,
+         pointBackgroundColor: chartTheme().blue, pointRadius: 3, backgroundColor: (c) => gradFill(c, chartTheme().blue, .25)}
       ]
     },
     options: {scales: {r: {min: 0, max: 100, ticks: {stepSize: 25, backdropColor: 'transparent'},
@@ -253,7 +256,7 @@ window.addEventListener('load', () => {
           <span class="ava"><b>${r.name.trim()[0]}</b><img src="${r.face}" alt="" onerror="this.style.display='none'"></span>
           <div style="flex:1">
             <div class="nm">${r.name}</div>
-            <div class="mt">${r.position} · ${r.league} · season ${r.season} · age ${r.age.toFixed(1)} · ${fmtM(r.mv/1e6)}</div>
+            <div class="mt">${posChip(r.position)} ${leaguePill(r.league)} · season ${r.season} · age ${r.age.toFixed(1)} · ${fmtM(r.mv/1e6)}</div>
             <div><span class="big-prob" style="color:var(--${r.prob >= 50 ? 'green' : r.prob >= 30 ? 'amber' : 'red'})">${r.prob}%</span>
             <span class="l">transfer chance · ${fmtM(r.fee)} est.</span></div>
           </div>`;

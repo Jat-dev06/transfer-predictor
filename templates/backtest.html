@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="/static/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/static/charts.js"></script>
 </head>
 <body>
 <div class="topbar">
@@ -172,8 +173,9 @@ function drawCal() {
     data: {
       labels: cal.map(c => `${c.lo}–${c.hi}%`),
       datasets: [
-        {label: 'predicted avg', data: cal.map(c => c.predicted), borderColor: '#d29922',
-         backgroundColor: 'rgba(210,153,34,.25)', type: 'line', order: 0, tension: .3},
+        {label: 'predicted avg', data: cal.map(c => c.predicted), borderColor: chartTheme().amber,
+         borderWidth: 2.5, pointBackgroundColor: chartTheme().amber, pointRadius: 3,
+         backgroundColor: (c) => gradFill(c, chartTheme().amber), type: 'line', order: 0, tension: .3, fill: true},
         {label: 'actually moved', data: cal.map(c => c.actual),
          backgroundColor: cal.map(c => c.actual >= c.predicted ? 'rgba(26,127,55,.55)' : 'rgba(63,81,181,.35)')}
       ]

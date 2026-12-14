@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/static/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/static/charts.js"></script>
 <style>
 .pp-head{display:flex;gap:20px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
 .pp-head .ava{width:96px;height:96px}
@@ -75,7 +76,7 @@
       <span class="ava"><b>{{ payload.name[0] }}</b><img src="{{ payload.face }}" alt="" onerror="this.style.display='none'"></span>
       <div>
         <h2>{{ payload.name }}</h2>
-        <div class="pp-meta">{{ payload.position }} · {{ payload.league }} · age {{ "%.1f"|format(payload.age) }}
+        <div class="pp-meta">{% set pl = payload.position|lower %}<span class="poschip {% if 'goal' in pl %}gk{% elif 'back' in pl or 'defen' in pl %}def{% elif 'mid' in pl %}mid{% else %}fw{% endif %}">{% if 'goal' in pl %}GK{% elif 'back' in pl or 'defen' in pl %}DEF{% elif 'mid' in pl %}MID{% else %}FW{% endif %}</span> {{ payload.position }} · {{ payload.league }} · age {{ "%.1f"|format(payload.age) }}
           {% if payload.height %}· {{ payload.height }}cm{% endif %} {% if payload.foot %}· {{ payload.foot }}-footed{% endif %}
           · value EUR {{ "%.1f"|format(payload.mv/1000000) }}M</div>
         <div class="pp-chips">
@@ -193,9 +194,10 @@ function drawCurve() {
       labels: seasons.map(s => s.season),
       datasets: [
         {type: 'bar', label: 'market value (EUR M)', data: seasons.map(s => +(s.mv/1e6).toFixed(1)),
-         backgroundColor: 'rgba(76,141,255,.45)', yAxisID: 'y'},
+         ...chartBarStyle(chartTheme().blue), borderRadius: 6, yAxisID: 'y'},
         {type: 'line', label: 'model odds (%)', data: seasons.map(s => s.prob),
-         borderColor: '#2dd4a8', backgroundColor: 'rgba(45,212,168,.15)', tension: .35, fill: true, yAxisID: 'y1'}
+         borderColor: chartTheme().accent, borderWidth: 2.5, pointRadius: 3, pointBackgroundColor: chartTheme().accent,
+         backgroundColor: (c) => gradFill(c, chartTheme().accent), tension: .35, fill: true, yAxisID: 'y1'}
       ]
     },
     options: {plugins: {legend: {labels: {boxWidth: 12}}},
